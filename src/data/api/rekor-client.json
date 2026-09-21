@@ -48,7 +48,8 @@
             "kind": "class",
             "methods": [
                 "__construct( ClientInterface $httpClient, RequestFactoryInterface $requestFactory, StreamFactoryInterface $streamFactory, string $baseUrl, private readonly RekorApiVersion $apiVersion = RekorApiVersion::V2, int $retries = self::DEFAULT_RETRIES, ?Closure $sleeper = null, )",
-                "submitHashedRekord(string $digest, string $signature, Verifier $verifier): TransparencyLogEntry"
+                "submitHashedRekord(string $digest, string $signature, Verifier $verifier): TransparencyLogEntry",
+                "entry(int $logIndex): TransparencyLogEntry"
             ]
         },
         {
