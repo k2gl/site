@@ -124,7 +124,9 @@ function parseFile(string $src): array
                     $methods = [];
                     $classDepth = $depth;
                 }
-            } elseif ($t[0] === T_FUNCTION && $class !== null) {
+            } elseif (in_array($t[0], [T_CURLY_OPEN, T_DOLLAR_OPEN_CURLY_BRACES], true)) {
+                $depth++;
+            } elseif ($t[0] === T_FUNCTION && $class !== null && $depth === $classDepth + 1) {
                 if (visibility($tokens, $i) === 'public') {
                     $methods[] = signature($tokens, $i, $n);
                 }

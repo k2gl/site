@@ -35,6 +35,7 @@ Set an allow-list (or deny-list) in your root `composer.json`:
 - `allow-packages`: exceptions for specific packages.
 - `require-license`: treat a package with no declared license as a failure.
 
-In `warn` it reports offenders; in `enforce` it aborts the install with a non-zero
-exit. This runs at the install lifecycle, not as a separate CLI step — so the policy
-is enforced wherever `composer install` runs, including CI.
+In `warn` it reports violations. In `enforce` the command exits with a non-zero
+code on a violation. Since 1.0.2, it also checks dependencies that are already
+installed, so a changed policy is applied on a subsequent `composer install`
+or `composer update`. Keep the plugin and Composer scripts enabled in CI.

@@ -31,7 +31,8 @@
                 "deactivate(Composer $composer, IOInterface $io): void",
                 "uninstall(Composer $composer, IOInterface $io): void",
                 "getSubscribedEvents(): array",
-                "onPackage(PackageEvent $event): void"
+                "onPackage(PackageEvent $event): void",
+                "checkInstalledPackages(Event $event): void"
             ]
         },
         {

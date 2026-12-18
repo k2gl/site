@@ -45,12 +45,13 @@ $envelope = $statement->sign(EcdsaP256Signer::fromPem($privatePem, keyId: 'relea
 file_put_contents('provenance.dsse.json', $envelope->toJson());
 ```
 
-Or the Sigstore route — certificate plus transparency log, one call:
+Or the Sigstore route with a certificate and a transparency log. Configure
+`$rekor` and `$tsa` using the [signing services setup](/packages/sigstore-sign).
 
 ```php
 use K2gl\SigstoreSign\SigstoreSigner;
 
-$bundle = new SigstoreSigner($rekor)->signAttestation(
+$bundle = new SigstoreSigner($rekor, $tsa)->signAttestation(
     $statement->toJson(),
     'application/vnd.in-toto+json',
     $key,   // e.g. keyless — see the Actions guide

@@ -22,11 +22,10 @@ Keyful signing, with a key you hold:
 
 ```php
 use K2gl\Dsse\EcdsaP256Signer;
-use K2gl\RekorClient\{RekorClient, KeyDetails};
-use K2gl\SigstoreSign\{SigstoreSigner, SigningKey, TsaClient};
+use K2gl\RekorClient\KeyDetails;
+use K2gl\SigstoreSign\{SigstoreSigner, SigningKey};
 
-$rekor = new RekorClient($psr18, $psr17, $psr17, 'https://rekor.sigstore.dev');
-$tsa   = new TsaClient($psr18, $psr17, $psr17, 'https://timestamp.sigstore.dev');
+// $rekor and $tsa come from the signing configuration below.
 
 $key = SigningKey::publicKey(
     signer: EcdsaP256Signer::fromPem($privateKeyPem, null),
@@ -41,10 +40,10 @@ $bundleJson = new SigstoreSigner($rekor, $tsa)->signArtifact($artifact, $key)->t
 Keyless signing, the way CI does it — no long-lived key at all:
 
 ```php
-use K2gl\SigstoreSign\{AmbientCredentials, FulcioClient, FulcioSigningKey, SigstoreSigner};
+use K2gl\SigstoreSign\{AmbientCredentials, FulcioSigningKey, SigstoreSigner};
 
 $oidcToken = AmbientCredentials::githubActions($psr18, $psr17); // or ::gitlabCi()
-$fulcio = new FulcioClient($psr18, $psr17, $psr17, 'https://fulcio.sigstore.dev');
+// $fulcio also comes from the signing configuration.
 
 $key = FulcioSigningKey::create($fulcio, $oidcToken); // ephemeral P-256 key + Fulcio certificate
 
@@ -94,11 +93,24 @@ default. `SigningConfig` reads the target and applies the spec's selection rules
 — validity window, supported API version, the `ALL`/`ANY`/`EXACT` selector — so
 the client asks for what it supports and gets the right log:
 
+Install `k2gl/tuf` and initialize `$updater` using a trusted Sigstore public-good
+root. To use Rekor v2, fetch its signing configuration.
+
 ```php
-$config = SigningConfig::fromJson($updater->downloadTarget($updater->getTargetInfo('signing_config.v0.2.json')));
-$log = $config->rekorLog();
+use K2gl\RekorClient\{RekorApiVersion, RekorClient};
+use K2gl\SigstoreSign\{FulcioClient, SigningConfig, TsaClient};
+
+$updater->refresh();
+$target = $updater->getTargetInfo('signing_config_rekor_v2.v0.2.json')
+    ?? throw new RuntimeException('Rekor v2 signing config is missing.');
+$config = SigningConfig::fromJson($updater->downloadTarget($target));
+$log = $config->rekorLog(supportedApiVersions: [2]);
+$timestampAuthority = $config->timestampAuthorities()[0]
+    ?? throw new RuntimeException('No timestamp authority in the signing config.');
 
 $rekor = new RekorClient($psr18, $psr17, $psr17, baseUrl: $log->url, apiVersion: RekorApiVersion::from($log->majorApiVersion));
+$tsa = new TsaClient($psr18, $psr17, $psr17, $timestampAuthority->url);
+$fulcio = new FulcioClient($psr18, $psr17, $psr17, $config->certificateAuthority()->url);
 ```
 
 `rekor-client` speaks both versions and, since 1.2.0, retries a submission the

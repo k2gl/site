@@ -29,9 +29,7 @@
                 "canonicalHash(): string",
                 "generateId(): string",
                 "withCanonicalId(): self",
-                "statementsFor(string $identifier): array",
-                "(Statement $statement) use ($identifier): bool",
-                "(Statement $a, Statement $b): int"
+                "statementsFor(string $identifier): array"
             ]
         },
         {

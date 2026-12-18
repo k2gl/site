@@ -15,6 +15,8 @@ composer require k2gl/sigstore-sign k2gl/sigstore-verify
 ```
 
 Both take a PSR-18 HTTP client and PSR-17 factories you supply.
+Configure the Fulcio, Rekor and timestamp clients from the published signing
+config as shown in the [signing services setup](/packages/sigstore-sign).
 
 ## Sign
 
@@ -26,7 +28,7 @@ use K2gl\SigstoreSign\FulcioSigningKey;
 use K2gl\SigstoreSign\SigstoreSigner;
 
 $key = FulcioSigningKey::create($fulcioClient, $oidcToken);
-$bundle = new SigstoreSigner($rekorClient)->signArtifact($blob, $key);
+$bundle = new SigstoreSigner($rekorClient, $tsa)->signArtifact($blob, $key);
 
 file_put_contents('blob.sigstore.json', $bundle->toJson());
 ```

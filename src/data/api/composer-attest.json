@@ -3,9 +3,7 @@
         {
             "name": "K2gl\\ComposerAttest\\AttestCommand",
             "kind": "class",
-            "methods": [
-                "(string $url) use ($downloader): ?string"
-            ]
+            "methods": []
         },
         {
             "name": "K2gl\\ComposerAttest\\AttestationVerifier",
@@ -36,8 +34,7 @@
                 "uninstall(Composer $composer, IOInterface $io): void",
                 "getCapabilities(): array",
                 "getSubscribedEvents(): array",
-                "onPostFileDownload(PostFileDownloadEvent $event): void",
-                "(string $url) use ($downloader): ?string"
+                "onPostFileDownload(PostFileDownloadEvent $event): void"
             ]
         },
         {
