@@ -15,10 +15,7 @@
                 "setTypeSpecifier(TypeSpecifier $typeSpecifier): void",
                 "getClass(): string",
                 "isMethodSupported( MethodReflection $methodReflection, MethodCall $node, TypeSpecifierContext $context, ): bool",
-                "specifyTypes( MethodReflection $methodReflection, MethodCall $node, Scope $scope, TypeSpecifierContext $context, ): SpecifiedTypes",
-                "(Expr $s, array $args, Scope $scope): ?Expr",
-                "(Expr $s, array $args, Scope $scope): ?Expr",
-                "(Expr $s, array $args): ?Expr"
+                "specifyTypes( MethodReflection $methodReflection, MethodCall $node, Scope $scope, TypeSpecifierContext $context, ): SpecifiedTypes"
             ]
         },
         {
@@ -27,10 +24,20 @@
             "methods": []
         },
         {
+            "name": "K2gl\\PHPUnitFluentAssertions\\Support\\JsonComparison",
+            "kind": "class",
+            "methods": [
+                "difference(mixed $expected, mixed $actual, string $path = '', bool $subset = false): ?string",
+                "nonFiniteNumberPath(mixed $value, string $path = ''): ?string",
+                "memberPath(string $path, string|int $key): string"
+            ]
+        },
+        {
             "name": "K2gl\\PHPUnitFluentAssertions\\Support\\SubsetMatcher",
             "kind": "class",
             "methods": [
-                "matches(array $document, array $subset): bool"
+                "matches(array $document, array $subset): bool",
+                "unmatchedListIndex(array $document, array $expected, callable $matches): ?int"
             ]
         },
         {
@@ -38,6 +45,10 @@
             "kind": "trait",
             "methods": [
                 "count(int $expectedCount, string $message = ''): self",
+                "isSorted(?callable $using = null, string $message = ''): self",
+                "containsExactlyInAnyOrder(array $expected, string $message = ''): self",
+                "hasSingleItem(?callable $inspect = null, string $message = ''): self",
+                "mapsTo(array $expected, callable $by, string $message = ''): self",
                 "notCount(int $elementsCount, string $message = ''): self",
                 "arrayContainsAssociativeArray(array $values): self",
                 "arrayHasKey(int|string $key, string $message = ''): self",
@@ -66,6 +77,7 @@
             "name": "K2gl\\PHPUnitFluentAssertions\\Traits\\ComparisonAndEqualityAssertions",
             "kind": "trait",
             "methods": [
+                "isIn(iterable $allowed, string $message = ''): self",
                 "is(mixed $expected, string $message = ''): self",
                 "equals(mixed $expected, string $message = ''): self",
                 "not(mixed $expected, string $message = ''): self"
@@ -77,7 +89,11 @@
             "methods": [
                 "isBefore(DateTimeInterface|string $expected, string $message = ''): self",
                 "isAfter(DateTimeInterface|string $expected, string $message = ''): self",
-                "isSameDate(DateTimeInterface|string $expected, string $message = ''): self"
+                "isSameDate(DateTimeInterface|string $expected, string $message = ''): self",
+                "isAtSameInstantAs(DateTimeInterface|string $expected, string $message = ''): self",
+                "isBeforeOrEqual(DateTimeInterface|string $expected, string $message = ''): self",
+                "isAfterOrEqual(DateTimeInterface|string $expected, string $message = ''): self",
+                "isWithinSecondsOf(DateTimeInterface|string $expected, int|float $seconds, string $message = ''): self"
             ]
         },
         {
@@ -108,6 +124,7 @@
                 "containsJson(string|array|object $expected, string $message = ''): self",
                 "notContainsJson(string|array|object $expected, string $message = ''): self",
                 "jsonPath(string $path, mixed $expected, string $message = ''): self",
+                "jsonPointer(string $pointer, mixed $expected, string $message = ''): self",
                 "hasJsonPath(string $path, string $message = ''): self",
                 "notHasJsonPath(string $path, string $message = ''): self"
             ]
@@ -133,7 +150,7 @@
                 "isPositive(string $message = ''): self",
                 "isNegative(string $message = ''): self",
                 "isZero(string $message = ''): self",
-                "isBetween(int|float $min, int|float $max, string $message = ''): self",
+                "isBetween(DateTimeInterface|int|float|string $min, DateTimeInterface|int|float|string $max, string $message = ''): self",
                 "isNotZero(string $message = ''): self",
                 "isFinite(string $message = ''): self",
                 "isNan(string $message = ''): self"
@@ -143,6 +160,7 @@
             "name": "K2gl\\PHPUnitFluentAssertions\\Traits\\StringAssertions",
             "kind": "trait",
             "methods": [
+                "matchesHex(string $expected, string $message = ''): self",
                 "matchesRegularExpression(string $pattern, string $message = ''): self",
                 "notMatchesRegularExpression(string $pattern, string $message = ''): self",
                 "containsString(string $string, string $message = ''): self",
@@ -163,7 +181,13 @@
             "kind": "trait",
             "methods": [
                 "instanceOf(string $expected, string $message = ''): self",
+                "isExactlyInstanceOf(string $expected, string $message = ''): self",
                 "notInstanceOf(string $expected, string $message = ''): self",
+                "isList(string $message = ''): self",
+                "isObject(string $message = ''): self",
+                "isIterable(string $message = ''): self",
+                "isScalar(string $message = ''): self",
+                "isNumeric(string $message = ''): self",
                 "isInt(string $message = ''): self",
                 "isString(string $message = ''): self",
                 "hasProperty(string $property, string $message = ''): self",

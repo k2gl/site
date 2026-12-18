@@ -28,7 +28,7 @@ $token = AmbientCredentials::githubActions($httpClient, $requestFactory, 'sigsto
 
 // …trade it for a short-lived certificate, sign, log to Rekor:
 $key = FulcioSigningKey::create($fulcio, $token);
-$bundle = new SigstoreSigner($rekor)->signArtifact(
+$bundle = new SigstoreSigner($rekor, $tsa)->signArtifact(
     file_get_contents('dist/app.phar'),
     $key,
 );
@@ -36,8 +36,9 @@ $bundle = new SigstoreSigner($rekor)->signArtifact(
 file_put_contents('app.phar.sigstore.json', $bundle->toJson());
 ```
 
-The clients (`$fulcio`, `$rekor` from [`k2gl/rekor-client`](/packages/rekor-client))
-take whatever PSR-18 HTTP client you already use.
+Build `$fulcio`, `$rekor` and `$tsa` from Sigstore's signing config using the
+[signing services setup](/packages/sigstore-sign). They take a PSR-18 HTTP client
+and PSR-17 factories you supply.
 
 ## Verify it later
 
