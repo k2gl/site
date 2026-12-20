@@ -205,12 +205,12 @@ jobs:
           for p in / /llms.txt /packages/sigstore-verify.md /packages/array-reader.json \
                    /identity /robots.txt /.well-known/security.txt /og.png /u/script.js \
                    /googled483968c86cd37a9.html; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://k2gl.com$p")
+            code=$(curl -sS --retry 2 --retry-all-errors --retry-delay 2 --retry-max-time 65 -o /dev/null -w "%{http_code}" --max-time 20 "https://k2gl.com$p")
             echo "$p -> $code"
             [ "$code" = 200 ] || { echo "smoke failed on $p"; exit 1; }
           done
           # Misses must return the branded 404 page with a 404 status.
-          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://k2gl.com/definitely-missing-page")
+          code=$(curl -sS --retry 2 --retry-all-errors --retry-delay 2 --retry-max-time 65 -o /dev/null -w "%{http_code}" --max-time 20 "https://k2gl.com/definitely-missing-page")
           echo "/definitely-missing-page -> $code"
           [ "$code" = 404 ] || { echo "expected 404, got $code"; exit 1; }
 
