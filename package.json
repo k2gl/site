@@ -19,7 +19,7 @@
     "astro": "^7.5.2",
     "github-slugger": "2.0.0",
     "marked": "^15.0.7",
-    "micromark": "4.0.2",
+    "micromark": "4.0.3",
     "micromark-util-decode-string": "2.0.1"
   },
   "devDependencies": {
