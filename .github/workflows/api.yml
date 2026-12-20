@@ -2,7 +2,7 @@ name: Regenerate API
 
 # The reflected API JSON (src/data/api/*.json) is committed and static. This
 # refreshes it from the live package sources — weekly, or on demand — and commits
-# any change, which in turn triggers a rebuild + deploy.
+# any change. The workflow explicitly dispatches Image after a verified update.
 on:
   schedule:
     - cron: '0 4 * * 1' # Mondays 04:00 UTC
@@ -12,10 +12,12 @@ permissions: {}
 
 jobs:
   regen:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,26 +25,58 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
 
       - name: Clone package sources
         run: |
           mkdir -p /tmp/packages
           for p in $(scripts/package-slugs.sh); do
-            git clone --depth 1 "https://github.com/k2gl/$p" "/tmp/packages/$p" || echo "skip $p"
+            git clone --depth 1 "https://github.com/k2gl/$p" "/tmp/packages/$p"
+            test -f "/tmp/packages/$p/composer.json"
           done
 
       - name: Regenerate API
         run: php tools/gen-api.php /tmp/packages $(scripts/package-slugs.sh)
 
-      - name: Commit if changed
+      - name: Detect changes
+        id: changes
+        run: |
+          if git diff --quiet -- src/data/api && [ -z "$(git ls-files --others --exclude-standard src/data/api)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup pnpm
+        if: steps.changes.outputs.changed == 'true'
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: Setup Node
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Verify generated site
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test:readme-links
+          pnpm build
+
+      - name: Commit generated API
+        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- src/data/api; then
-            echo "No API changes."
-          else
-            git add src/data/api
-            git commit -m "Regenerate package API surface"
-            git push
-          fi
+          git add src/data/api
+          git commit -m "Regenerate package API surface"
+          git push origin HEAD:main
+
+      # Pushes made with GITHUB_TOKEN do not trigger ordinary push workflows.
+      - name: Dispatch verified site deployment
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run image.yml --ref main

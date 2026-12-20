@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - uses: k2gl/composer-attest-action@v1
+      - uses: k2gl/composer-attest-action@3ce7e6fd4871e2558305413a93f04e92c63828f4 # v1.1.0
 ```
 
 ## Why it matters
