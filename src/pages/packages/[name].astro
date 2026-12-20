@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { marked } from 'marked';
+import { renderReadme } from '../../loaders/readme-links.mjs';
 import { FAMILIES } from '../../data/enrichment';
 import { TOOLS } from '../../data/tools';
 import { PACKAGES } from '../../content.config';
@@ -51,7 +51,7 @@ const stripBadges = (html: string): string =>
     .replace(/<img\b[^>]*src="[^"]*(?:shields\.io|poser\.pugx|badgen\.net|\/badge\.svg)[^"]*"[^>]*>/gi, '')
     .replace(/<p>(?:\s|<br\s*\/?>)*<\/p>/gi, '');
 
-const readmeHtml = stripBadges(await marked.parse(pkg.readme));
+const readmeHtml = stripBadges(renderReadme(pkg.readme));
 
 const jsonLd = {
   '@context': 'https://schema.org',

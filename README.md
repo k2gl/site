@@ -8,7 +8,7 @@ humans, search engines, and AI agents alike.
 
 Every package page is a projection of **one content substrate** per package:
 
-- **README.md** (prose, synced verbatim — the package repo stays the source of truth)
+- **README.md** (prose synced from the package repo, with repository-relative link destinations resolved for the site)
 - **composer.json** (structured metadata: install, requirements, dependency graph)
 - human enrichment (tagline, family, hook) that lives here, never in the package repos
 
@@ -24,6 +24,8 @@ From that single substrate the build emits, for each package, all of:
 Because they all read the same substrate, human docs and machine docs cannot drift.
 
 ## Develop
+
+Use Node.js 24 LTS and pnpm 9.
 
 ```bash
 pnpm install
@@ -43,10 +45,14 @@ demand) over fresh clones of every slug in `PACKAGES` and commits the result.
 
 ## Stack
 
-Astro 5 (static) · Pagefind search · Caddy 2 (serving) · portable Docker image.
+Astro 7 (static) · Pagefind search · Caddy 2 (serving) · portable Docker image.
 No vendor lock-in — the image deploys to any VPS.
 
 ## Status
 
-All 21 published Composer packages are in the catalog, each with a markdown twin and
-structured feed. Ongoing work is content: guides, `/compare` long-tail and the blog.
+All 21 Composer libraries are in the catalog, each with a markdown twin and
+structured feed. The Pragmatic FrankenPHP application starter has a dedicated guide.
+
+The dependency overrides for source-map-js, esbuild, css-what and css-select
+select patched transitive versions while their upstream consumers catch up.
+Remove the overrides when the regular dependency resolution passes the audit.

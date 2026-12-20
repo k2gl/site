@@ -2,13 +2,14 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { ENRICHMENT, FALLBACK, familyOf } from '../data/enrichment';
+import { rewriteRepositoryLinks } from './readme-links.mjs';
 
 /**
  * The single content substrate. Each package page, its .md twin, its .json feed,
  * llms.txt and the JSON-LD are all projections of THIS object — so human docs and
  * machine docs cannot drift.
  *
- * Source of truth: the package's own README.md (prose, verbatim) + composer.json
+ * Source of truth: the package's own README.md (prose and repository links) + composer.json
  * (all structured metadata). Read from the local sibling clone when present
  * (hermetic, network-free), else fetched from raw.githubusercontent (the CI path).
  */
@@ -46,7 +47,7 @@ export function packagesLoader(slugs: string[]): Loader {
           requires,
           install: `composer require ${composer.name}`,
           api,
-          readme,
+          readme: rewriteRepositoryLinks(readme, composer.name),
           links: {
             github: `https://github.com/${composer.name}`,
             packagist: `https://packagist.org/packages/${composer.name}`,
