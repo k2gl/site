@@ -21,13 +21,14 @@ const families = FAMILIES.map((f) => ({
 
 <Base
   title="Packages — k2gl"
-  description="All k2gl PHP packages in three product lines: supply-chain security (Sigstore, attestations, Composer plugins), digital identity credentials (SD-JWT), and developer utilities."
+  description="k2gl PHP libraries for supply-chain security, digital identity and developer utilities, plus the Pragmatic FrankenPHP application starter."
 >
   <h1>Packages</h1>
-  <p class="lead">{pkgs.length} packages in three product lines.</p>
+  <p class="lead">{pkgs.length} libraries in three product lines, plus an application starter kit.</p>
 
   <nav class="subnav" aria-label="Package categories" data-pagefind-ignore>
     {CATEGORIES.map((c) => <a href={`#${c.key}`}>{c.short}</a>)}
+    <a href="#starter-kit">Starter kit</a>
   </nav>
 
   {families.map((f) => (
@@ -58,6 +59,17 @@ const families = FAMILIES.map((f) => ({
       ))}
     </section>
   ))}
+
+  <section class="family" id="starter-kit">
+    <h2>Application starter kit</h2>
+    <div class="grid">
+      <a class="card" href="/guides/pragmatic-franken">
+        <strong>k2gl/pragmatic-franken</strong>
+        <span class="tag">PHP 8.5, Symfony 8 and FrankenPHP with Docker, tests and production verification.</span>
+        <code>composer create-project k2gl/pragmatic-franken my-app</code>
+      </a>
+    </div>
+  </section>
 
   <style>
     .lead { color: var(--muted); font-size: 1.1rem; }

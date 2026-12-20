@@ -2,7 +2,7 @@
 
 # ── Builder: SSG stage lives ONLY here, so the runtime is stack-agnostic ──
 # glibc (not alpine/musl) so pagefind's prebuilt binary installs cleanly.
-FROM node:22-slim AS builder
+FROM node:24-slim AS builder
 RUN corepack enable
 WORKDIR /app
 

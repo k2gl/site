@@ -21,11 +21,17 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Audit site dependencies
+        run: pnpm audit
+
+      - name: Test README link resolution
+        run: pnpm test:readme-links
 
       - name: Build (astro + pagefind)
         run: pnpm build
@@ -41,6 +47,7 @@ jobs:
             dist/blog.html \
             dist/blog/verify-composer-provenance.html \
             dist/guides.html \
+            dist/guides/pragmatic-franken.html \
             dist/identity.html \
             dist/supply-chain.html \
             dist/start.html \
@@ -66,6 +73,9 @@ jobs:
           do
             test -s "$f" || { echo "MISSING: $f"; exit 1; }
           done
+          grep -Fq 'https://github.com/k2gl/dsse/blob/main/docs/verifying-envelopes.md' dist/packages/dsse.html
+          grep -Fq 'https://github.com/k2gl/dsse/blob/main/docs/verifying-envelopes.md' dist/packages/dsse.md
+          grep -Fq 'id="usage"' dist/packages/dsse.html
           echo "all key routes present"
 
       - name: Upload site artifact

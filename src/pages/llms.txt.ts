@@ -31,6 +31,7 @@ ${sections}
 
 ## Optional
 
+- [Pragmatic FrankenPHP application starter](${new URL('/guides/pragmatic-franken', base).href}): Symfony 8, FrankenPHP, Docker and project verification.
 - [Full docs, one file](${new URL('/llms-full.txt', base).href}): every package's docs concatenated for one-shot ingestion.
 `;
 

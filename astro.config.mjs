@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Single canonical domain (no subdomains): SEO weight stays consolidated.
@@ -14,7 +13,6 @@ export default defineConfig({
   // READMEs (rendered via marked) and collection content share one highlighter.
   markdown: { syntaxHighlight: false },
   integrations: [
-    mdx(),
     // The machine .md/.json/llms.txt endpoints are excluded from the sitemap so
     // they don't cannibalize the canonical HTML pages.
     sitemap({
