@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "k2gl/composer-attest",
-            "version": "1.3.2",
+            "version": "1.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/composer-attest.git",
-                "reference": "f3ed5d1dc84586ec951a3d1d32df4f52d9ba9c20"
+                "reference": "5074f0a4d3ef00b718d4c77e21e6c9a9adfb2c6e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/composer-attest/zipball/f3ed5d1dc84586ec951a3d1d32df4f52d9ba9c20",
-                "reference": "f3ed5d1dc84586ec951a3d1d32df4f52d9ba9c20",
+                "url": "https://api.github.com/repos/k2gl/composer-attest/zipball/5074f0a4d3ef00b718d4c77e21e6c9a9adfb2c6e",
+                "reference": "5074f0a4d3ef00b718d4c77e21e6c9a9adfb2c6e",
                 "shasum": ""
             },
             "require": {
@@ -69,8 +69,7 @@
                 "issues": "https://github.com/k2gl/composer-attest/issues",
                 "source": "https://github.com/k2gl/composer-attest"
             },
-            "time": "2026-12-17T02:47:05+00:00",
-            "published-time": "2026-12-17T03:12:21+00:00"
+            "time": "2026-12-20T15:31:08+00:00"
         },
         {
             "name": "k2gl/dsse",
@@ -135,8 +134,7 @@
                 "issues": "https://github.com/k2gl/dsse/issues",
                 "source": "https://github.com/k2gl/dsse"
             },
-            "time": "2026-09-17T17:16:12+00:00",
-            "published-time": "2026-09-17T17:17:08+00:00"
+            "time": "2026-09-17T17:16:12+00:00"
         },
         {
             "name": "k2gl/in-toto-attestation",
@@ -198,21 +196,20 @@
                 "issues": "https://github.com/k2gl/in-toto-attestation/issues",
                 "source": "https://github.com/k2gl/in-toto-attestation"
             },
-            "time": "2026-09-04T03:23:30+00:00",
-            "published-time": "2026-09-04T03:33:42+00:00"
+            "time": "2026-09-04T03:23:30+00:00"
         },
         {
             "name": "k2gl/sd-jwt",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sd-jwt.git",
-                "reference": "c0dc032c47a8c0022b47abebd0f4d9b5d3adffb5"
+                "reference": "0fd652e8be6fa2ea75def0f3f52ecc3aab3c8642"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sd-jwt/zipball/c0dc032c47a8c0022b47abebd0f4d9b5d3adffb5",
-                "reference": "c0dc032c47a8c0022b47abebd0f4d9b5d3adffb5",
+                "url": "https://api.github.com/repos/k2gl/sd-jwt/zipball/0fd652e8be6fa2ea75def0f3f52ecc3aab3c8642",
+                "reference": "0fd652e8be6fa2ea75def0f3f52ecc3aab3c8642",
                 "shasum": ""
             },
             "require": {
@@ -223,10 +220,9 @@
             "require-dev": {
                 "k2gl/composer-attest": "^1.1",
                 "k2gl/composer-license-gate": "^1.0",
-                "k2gl/phpunit-fluent-assertions": "^12",
-                "laravel/pint": "~1.20.0",
+                "k2gl/phpunit-fluent-assertions": "^12|^13",
                 "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^10|^11|^12"
+                "phpunit/phpunit": "^10|^11|^12|^13"
             },
             "suggest": {
                 "ext-openssl": "Required to sign and verify ES256/ES384/ES512 and RS256/RS384/RS512 JWTs.",
@@ -281,8 +277,7 @@
                 "issues": "https://github.com/k2gl/sd-jwt/issues",
                 "source": "https://github.com/k2gl/sd-jwt"
             },
-            "time": "2026-09-17T17:19:19+00:00",
-            "published-time": "2026-09-17T17:22:36+00:00"
+            "time": "2026-12-20T15:28:25+00:00"
         },
         {
             "name": "k2gl/sd-jwt-vc",
@@ -369,8 +364,7 @@
                 "issues": "https://github.com/k2gl/sd-jwt-vc/issues",
                 "source": "https://github.com/k2gl/sd-jwt-vc"
             },
-            "time": "2026-12-18T02:55:43+00:00",
-            "published-time": "2026-12-18T02:56:30+00:00"
+            "time": "2026-12-18T02:55:43+00:00"
         },
         {
             "name": "k2gl/signed-note",
@@ -451,8 +445,7 @@
                 "issues": "https://github.com/k2gl/signed-note/issues",
                 "source": "https://github.com/k2gl/signed-note"
             },
-            "time": "2026-09-17T16:51:38+00:00",
-            "published-time": "2026-09-17T16:55:59+00:00"
+            "time": "2026-09-17T16:51:38+00:00"
         },
         {
             "name": "k2gl/sigstore-verify",
@@ -528,8 +521,7 @@
                 "issues": "https://github.com/k2gl/sigstore-verify/issues",
                 "source": "https://github.com/k2gl/sigstore-verify"
             },
-            "time": "2026-12-17T14:58:42+00:00",
-            "published-time": "2026-12-17T15:00:50+00:00"
+            "time": "2026-12-17T14:58:42+00:00"
         },
         {
             "name": "k2gl/slsa-provenance",
@@ -604,8 +596,7 @@
                 "issues": "https://github.com/k2gl/slsa-provenance/issues",
                 "source": "https://github.com/k2gl/slsa-provenance"
             },
-            "time": "2026-09-04T03:24:08+00:00",
-            "published-time": "2026-09-04T03:33:43+00:00"
+            "time": "2026-09-04T03:24:08+00:00"
         },
         {
             "name": "k2gl/sshsig",
@@ -671,8 +662,7 @@
                 "issues": "https://github.com/k2gl/sshsig/issues",
                 "source": "https://github.com/k2gl/sshsig"
             },
-            "time": "2026-07-05T04:54:52+00:00",
-            "published-time": "2026-07-05T06:43:57+00:00"
+            "time": "2026-07-05T04:54:52+00:00"
         },
         {
             "name": "k2gl/tuf",
@@ -733,8 +723,7 @@
                 "issues": "https://github.com/k2gl/tuf/issues",
                 "source": "https://github.com/k2gl/tuf"
             },
-            "time": "2026-12-16T15:06:01+00:00",
-            "published-time": "2026-12-17T02:36:28+00:00"
+            "time": "2026-12-16T15:06:01+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -803,8 +792,7 @@
                 "issues": "https://github.com/paragonie/constant_time_encoding/issues",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2026-11-18T13:55:22+00:00",
-            "published-time": "2026-11-18T13:55:46+00:00"
+            "time": "2026-11-18T13:55:22+00:00"
         },
         {
             "name": "phpseclib/phpseclib",
@@ -920,8 +908,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T07:41:04+00:00",
-            "published-time": "2026-11-20T07:46:17+00:00"
+            "time": "2026-11-20T07:41:04+00:00"
         },
         {
             "name": "psr/http-client",
@@ -973,8 +960,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00",
-            "published-time": "2023-09-23T14:18:12+00:00"
+            "time": "2023-09-23T14:17:50+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -1029,8 +1015,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00",
-            "published-time": "2024-05-10T07:32:19+00:00"
+            "time": "2024-04-15T12:06:14+00:00"
         },
         {
             "name": "psr/http-message",
@@ -1083,8 +1068,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00",
-            "published-time": "2023-04-04T09:55:35+00:00"
+            "time": "2023-04-04T09:54:51+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
@@ -1164,8 +1148,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:32+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         }
     ],
     "packages-dev": [
@@ -1228,8 +1211,7 @@
                 "issues": "https://github.com/k2gl/phpunit-fluent-assertions/issues",
                 "source": "https://github.com/k2gl/phpunit-fluent-assertions"
             },
-            "time": "2026-12-16T14:36:35+00:00",
-            "published-time": "2026-12-16T14:37:31+00:00"
+            "time": "2026-12-16T14:36:35+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -1286,8 +1268,7 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-11-28T17:47:43+00:00",
-            "published-time": "2026-11-28T17:48:41+00:00"
+            "time": "2026-11-28T17:47:43+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -1354,8 +1335,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-03T12:33:53+00:00",
-            "published-time": "2024-03-03T12:39:44+00:00"
+            "time": "2024-03-03T12:33:53+00:00"
         },
         {
             "name": "phar-io/version",
@@ -1406,8 +1386,7 @@
                 "issues": "https://github.com/phar-io/version/issues",
                 "source": "https://github.com/phar-io/version/tree/3.2.1"
             },
-            "time": "2022-02-21T01:04:05+00:00",
-            "published-time": "2022-02-21T01:04:30+00:00"
+            "time": "2022-02-21T01:04:05+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -1492,8 +1471,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-17T15:01:45+00:00",
-            "published-time": "2026-12-17T15:02:40+00:00"
+            "time": "2026-12-17T15:01:45+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -1566,8 +1544,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-25T14:47:43+00:00",
-            "published-time": "2026-08-25T14:48:49+00:00"
+            "time": "2026-08-25T14:47:43+00:00"
         },
         {
             "name": "phpunit/php-invoker",
@@ -1643,8 +1620,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-02-06T04:34:47+00:00",
-            "published-time": "2026-02-06T04:35:29+00:00"
+            "time": "2026-02-06T04:34:47+00:00"
         },
         {
             "name": "phpunit/php-text-template",
@@ -1716,8 +1692,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-03T04:54:24+00:00",
-            "published-time": "2026-10-03T04:54:39+00:00"
+            "time": "2026-10-03T04:54:24+00:00"
         },
         {
             "name": "phpunit/php-timer",
@@ -1789,8 +1764,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-02-06T04:37:53+00:00",
-            "published-time": "2026-02-06T04:38:39+00:00"
+            "time": "2026-02-06T04:37:53+00:00"
         },
         {
             "name": "phpunit/phpunit",
@@ -1882,8 +1856,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-16T08:55:50+00:00",
-            "published-time": "2026-12-16T08:57:31+00:00"
+            "time": "2026-12-16T08:55:50+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -1952,8 +1925,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-01T04:27:14+00:00",
-            "published-time": "2026-08-01T04:29:01+00:00"
+            "time": "2026-08-01T04:27:14+00:00"
         },
         {
             "name": "sebastian/comparator",
@@ -2041,8 +2013,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-14T09:38:14+00:00",
-            "published-time": "2026-12-14T09:40:00+00:00"
+            "time": "2026-12-14T09:38:14+00:00"
         },
         {
             "name": "sebastian/complexity",
@@ -2108,8 +2079,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-15T13:30:35+00:00",
-            "published-time": "2026-12-15T13:31:08+00:00"
+            "time": "2026-12-15T13:30:35+00:00"
         },
         {
             "name": "sebastian/diff",
@@ -2188,8 +2158,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-25T15:38:55+00:00",
-            "published-time": "2026-08-25T15:39:44+00:00"
+            "time": "2026-08-25T15:38:55+00:00"
         },
         {
             "name": "sebastian/environment",
@@ -2265,8 +2234,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-01T12:37:56+00:00",
-            "published-time": "2026-10-01T12:38:48+00:00"
+            "time": "2026-10-01T12:37:56+00:00"
         },
         {
             "name": "sebastian/exporter",
@@ -2356,8 +2324,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-07T07:22:06+00:00",
-            "published-time": "2026-08-07T07:23:47+00:00"
+            "time": "2026-08-07T07:22:06+00:00"
         },
         {
             "name": "sebastian/file-filter",
@@ -2426,8 +2393,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-22T07:20:04+00:00",
-            "published-time": "2026-04-22T07:20:25+00:00"
+            "time": "2026-04-22T07:20:04+00:00"
         },
         {
             "name": "sebastian/git-state",
@@ -2496,8 +2462,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-21T05:59:52+00:00",
-            "published-time": "2026-10-21T06:01:28+00:00"
+            "time": "2026-10-21T05:59:52+00:00"
         },
         {
             "name": "sebastian/global-state",
@@ -2571,8 +2536,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-06-01T15:11:33+00:00",
-            "published-time": "2026-06-01T15:20:45+00:00"
+            "time": "2026-06-01T15:11:33+00:00"
         },
         {
             "name": "sebastian/lines-of-code",
@@ -2642,8 +2606,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-07-09T08:42:34+00:00",
-            "published-time": "2026-07-09T08:44:06+00:00"
+            "time": "2026-07-09T08:42:34+00:00"
         },
         {
             "name": "sebastian/object-enumerator",
@@ -2712,8 +2675,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-13T07:05:05+00:00",
-            "published-time": "2026-08-13T07:07:58+00:00"
+            "time": "2026-08-13T07:05:05+00:00"
         },
         {
             "name": "sebastian/object-reflector",
@@ -2781,8 +2743,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-13T06:34:36+00:00",
-            "published-time": "2026-08-13T06:39:22+00:00"
+            "time": "2026-08-13T06:34:36+00:00"
         },
         {
             "name": "sebastian/recursion-context",
@@ -2858,8 +2819,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-03T05:58:12+00:00",
-            "published-time": "2026-08-03T05:59:59+00:00"
+            "time": "2026-08-03T05:58:12+00:00"
         },
         {
             "name": "sebastian/type",
@@ -2928,8 +2888,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-10T08:00:57+00:00",
-            "published-time": "2026-08-10T08:01:43+00:00"
+            "time": "2026-08-10T08:00:57+00:00"
         },
         {
             "name": "sebastian/version",
@@ -2995,8 +2954,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-09T06:31:27+00:00",
-            "published-time": "2026-11-09T06:31:50+00:00"
+            "time": "2026-11-09T06:31:27+00:00"
         },
         {
             "name": "sebastian/version-requirement",
@@ -3065,8 +3023,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-30T08:44:29+00:00",
-            "published-time": "2026-10-30T08:45:17+00:00"
+            "time": "2026-10-30T08:44:29+00:00"
         },
         {
             "name": "staabm/side-effects-detector",
@@ -3118,8 +3075,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-10-20T05:08:20+00:00",
-            "published-time": "2024-10-20T05:09:39+00:00"
+            "time": "2024-10-20T05:08:20+00:00"
         }
     ],
     "aliases": [],
@@ -3137,5 +3093,5 @@
     "platform-overrides": {
         "php": "8.4.1"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
