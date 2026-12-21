@@ -4,6 +4,13 @@ name: Regenerate API
 # refreshes it from the live package sources — weekly, or on demand — and commits
 # any change. The workflow explicitly dispatches Image after a verified update.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/api.yml'
+      - 'tools/gen-api.php'
+      - 'scripts/package-slugs.sh'
+      - 'src/content.config.ts'
   schedule:
     - cron: '0 4 * * 1' # Mondays 04:00 UTC
   workflow_dispatch:
