@@ -392,6 +392,7 @@ export const ENRICHMENT: Record<string, Enrichment> = {
   'phpunit-fluent-assertions': {
     tagline: 'Fluent, readable assertions for PHPUnit.',
     category: 'utilities',
+    related: { guide: 'fluent-assertions-13' },
     hook: 'Write fact($value)->is(...) chains instead of remembering assertEquals argument order.',
     whenToUse: [
       'You want more readable, chainable assertions in PHPUnit tests.',

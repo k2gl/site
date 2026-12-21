@@ -25,13 +25,21 @@ Because they all read the same substrate, human docs and machine docs cannot dri
 
 ## Develop
 
-Use Node.js 24 LTS and pnpm 9.
+Use Node.js 24 LTS, pnpm 9, PHP 8.4.1 or later, Composer and Make.
 
 ```bash
 pnpm install
 pnpm dev      # http://localhost:4321
 pnpm build    # astro build + pagefind -> dist/
 ```
+
+Run `make verify` from a fresh checkout to install locked dependencies, audit
+both dependency trees, build and check the site, run the API tests and execute
+the PHP example from the [Fluent Assertions 13 guide](content/guides/fluent-assertions-13.md).
+CI uses the same two targets (`verify-site` and `verify-api`), with additional
+container build and security checks. Run `make verify-provenance` with curl, jq
+and an authenticated GitHub CLI to verify the published Composer dist example
+from the attestation guide, as CI also does.
 
 The content loader reads local sibling clones (`../{package}/README.md`) when
 present, and falls back to `raw.githubusercontent.com` — so it builds hermetically

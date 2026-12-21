@@ -4,6 +4,13 @@ name: Regenerate API
 # refreshes it from the live package sources — weekly, or on demand — and commits
 # any change. The workflow explicitly dispatches Image after a verified update.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/api.yml'
+      - 'tools/gen-api.php'
+      - 'scripts/package-slugs.sh'
+      - 'src/content.config.ts'
   schedule:
     - cron: '0 4 * * 1' # Mondays 04:00 UTC
   workflow_dispatch:
@@ -49,7 +56,7 @@ jobs:
 
       - name: Setup pnpm
         if: steps.changes.outputs.changed == 'true'
-        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node
         if: steps.changes.outputs.changed == 'true'
