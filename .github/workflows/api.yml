@@ -1,8 +1,8 @@
 name: Regenerate API
 
 # The reflected API JSON (src/data/api/*.json) is committed and static. This
-# refreshes it from the live package sources — weekly, or on demand — and commits
-# any change. The workflow explicitly dispatches Image after a verified update.
+# refreshes it from the live package sources on dependency changes, weekly, or
+# on demand. It commits any change. The workflow explicitly dispatches Image after a verified update.
 on:
   push:
     branches: [main]
@@ -11,6 +11,7 @@ on:
       - 'tools/gen-api.php'
       - 'scripts/package-slugs.sh'
       - 'src/content.config.ts'
+      - 'api/composer.lock'
   schedule:
     - cron: '0 4 * * 1' # Mondays 04:00 UTC
   workflow_dispatch:
