@@ -27,7 +27,8 @@ composer require k2gl/sigstore-verify
 ```
 
 Certificate handling uses phpseclib, and both major versions are supported
-(`^3.0 || ^4.0`), so a project already on phpseclib 4 is not blocked.
+with minimum versions `^3.0.60 || ^4.0.5`, which include the December 21
+security fixes.
 
 If what you actually want is to verify your dependencies' provenance at install
 time, [`k2gl/composer-attest`](/packages/composer-attest) is a Composer plugin that
