@@ -446,20 +446,21 @@
                 "issues": "https://github.com/k2gl/signed-note/issues",
                 "source": "https://github.com/k2gl/signed-note"
             },
-            "time": "2026-09-17T16:51:38+00:00"
+            "time": "2026-09-17T16:51:38+00:00",
+            "published-time": "2026-09-17T16:55:59+00:00"
         },
         {
             "name": "k2gl/sigstore-verify",
-            "version": "1.6.2",
+            "version": "1.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sigstore-verify.git",
-                "reference": "80550a439b37c20510dc8034834121a969a0a6e1"
+                "reference": "af0f9b53d3806d531600a522f03ba10e0ca00456"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/80550a439b37c20510dc8034834121a969a0a6e1",
-                "reference": "80550a439b37c20510dc8034834121a969a0a6e1",
+                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/af0f9b53d3806d531600a522f03ba10e0ca00456",
+                "reference": "af0f9b53d3806d531600a522f03ba10e0ca00456",
                 "shasum": ""
             },
             "require": {
@@ -469,7 +470,7 @@
                 "k2gl/signed-note": "^1.1",
                 "k2gl/tuf": "^1.0",
                 "php": ">=8.1",
-                "phpseclib/phpseclib": "^3.0 || ^4.0"
+                "phpseclib/phpseclib": "^3.0.60 || ^4.0.5"
             },
             "require-dev": {
                 "k2gl/phpunit-fluent-assertions": "^12|^13",
@@ -522,7 +523,8 @@
                 "issues": "https://github.com/k2gl/sigstore-verify/issues",
                 "source": "https://github.com/k2gl/sigstore-verify"
             },
-            "time": "2026-12-17T14:58:42+00:00"
+            "time": "2026-12-21T14:27:06+00:00",
+            "published-time": "2026-12-21T14:29:20+00:00"
         },
         {
             "name": "k2gl/slsa-provenance",
@@ -724,7 +726,8 @@
                 "issues": "https://github.com/k2gl/tuf/issues",
                 "source": "https://github.com/k2gl/tuf"
             },
-            "time": "2026-12-16T15:06:01+00:00"
+            "time": "2026-12-16T15:06:01+00:00",
+            "published-time": "2026-12-17T02:36:28+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
