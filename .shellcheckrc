@@ -1,0 +1,2 @@
+# Catch commands whose failure could be hidden by a surrounding expression.
+enable=check-extra-masked-returns

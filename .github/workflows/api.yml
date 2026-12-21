@@ -37,13 +37,18 @@ jobs:
       - name: Clone package sources
         run: |
           mkdir -p /tmp/packages
-          for p in $(scripts/package-slugs.sh); do
+          catalog=$(scripts/package-slugs.sh)
+          read -r -a slugs <<< "$catalog"
+          for p in "${slugs[@]}"; do
             git clone --depth 1 "https://github.com/k2gl/$p" "/tmp/packages/$p"
             test -f "/tmp/packages/$p/composer.json"
           done
 
       - name: Regenerate API
-        run: php tools/gen-api.php /tmp/packages $(scripts/package-slugs.sh)
+        run: |
+          catalog=$(scripts/package-slugs.sh)
+          read -r -a slugs <<< "$catalog"
+          php tools/gen-api.php /tmp/packages "${slugs[@]}"
 
       - name: Detect changes
         id: changes
