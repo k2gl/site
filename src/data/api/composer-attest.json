@@ -34,6 +34,8 @@
                 "uninstall(Composer $composer, IOInterface $io): void",
                 "getCapabilities(): array",
                 "getSubscribedEvents(): array",
+                "onPreOperationsExec(InstallerEvent $event): void",
+                "onPrePackageOperation(PackageEvent $event): void",
                 "onPostFileDownload(PostFileDownloadEvent $event): void"
             ]
         },
@@ -41,8 +43,10 @@
             "name": "K2gl\\ComposerAttest\\Policy",
             "kind": "class",
             "methods": [
-                "__construct( public readonly string $mode = self::MODE_WARN, public readonly bool $requireAttestation = false, public readonly string $issuer = self::DEFAULT_ISSUER, public readonly bool $emitVsa = false, public readonly string $vsaDir = self::DEFAULT_VSA_DIR, public readonly ?string $vsaSignKey = null, )",
+                "__construct( public readonly string $mode = self::MODE_WARN, public readonly bool $requireAttestation = false, public readonly string $issuer = self::DEFAULT_ISSUER, public readonly bool $emitVsa = false, public readonly string $vsaDir = self::DEFAULT_VSA_DIR, public readonly ?string $vsaSignKey = null, public readonly array $requireAttestationFor = [], )",
                 "fromExtra(array $extra): self",
+                "requiresAttestation(string $package): bool",
+                "isExplicitlyRequired(string $package): bool",
                 "isOff(): bool",
                 "isEnforcing(): bool"
             ]
