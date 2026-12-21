@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := verify
-.PHONY: verify verify-site verify-api
+.PHONY: verify verify-site verify-api verify-provenance
 
 verify: verify-site verify-api
 
@@ -19,3 +19,6 @@ verify-api:
 	@if grep -rnE '(self::|static::|\$$this->|Assert::)assert[A-Za-z]*\(|->expectException' api/tests; then \
 		echo "Tests must use fluent fact()/throws(), not native PHPUnit assertions."; exit 1; \
 	fi
+
+verify-provenance:
+	bash scripts/test-attestation-guide.sh

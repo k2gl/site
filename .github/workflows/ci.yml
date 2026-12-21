@@ -56,6 +56,11 @@ jobs:
       - name: Verify API and guide examples
         run: make verify-api
 
+      - name: Verify the published Composer dist example
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make verify-provenance
+
       - name: Semgrep PHP security scan
         run: |
           docker run --rm \

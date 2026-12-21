@@ -25,9 +25,9 @@ jobs:
   attest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: k2gl/composer-attest-action@3ce7e6fd4871e2558305413a93f04e92c63828f4 # v1.1.0
+      - uses: k2gl/composer-attest-action@cb538b75f6b3fce137a7e606d3b0ac0896cea723 # v1.1.1
 ```
 
 ## Why it matters
@@ -40,3 +40,29 @@ Actions identity, recorded in Sigstore's public transparency log. No keys to man
 
 Consumers then verify with [`k2gl/composer-attest`](/guides/verify-provenance-at-install).
 See the [supply-chain overview](/supply-chain).
+
+## Verify a real package dist
+
+You can try the verification side on a published package before adopting the
+Action. With curl, jq and an authenticated GitHub CLI, fetch the dist URL and
+commit reference directly from Packagist for `k2gl/dsse` 1.4.0.
+
+```sh
+package=k2gl/dsse
+version=1.4.0
+metadata=$(curl -fsSL "https://repo.packagist.org/p2/$package.json")
+
+dist_url=$(printf '%s' "$metadata" | jq -er --arg package "$package" --arg version "$version" \
+  '.packages[$package][] | select(.version == $version) | .dist.url')
+commit=$(printf '%s' "$metadata" | jq -er --arg package "$package" --arg version "$version" \
+  '.packages[$package][] | select(.version == $version) | .dist.reference')
+
+curl -fsSL "$dist_url" -o dsse.zip
+gh attestation verify dsse.zip --repo "$package" \
+  --source-ref "refs/tags/$version" --source-digest "$commit"
+```
+
+A successful command establishes that the downloaded bytes have an attestation
+from the expected repository and release commit. CI runs this exact example
+against the published dist. To require verification during installs, follow the
+[Composer plugin guide](/guides/verify-provenance-at-install).

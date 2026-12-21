@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - uses: k2gl/composer-attest-action@3ce7e6fd4871e2558305413a93f04e92c63828f4 # v1.1.0
+      - uses: k2gl/composer-attest-action@cb538b75f6b3fce137a7e606d3b0ac0896cea723 # v1.1.1
 ```
 
 On every version tag it builds and attests the tarball, fetches and attests the

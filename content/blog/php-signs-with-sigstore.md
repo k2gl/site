@@ -125,7 +125,7 @@ If your package lives on GitHub, none of the above is necessary to *publish*
 provenance:
 
 ```yaml
-- uses: k2gl/composer-attest-action@3ce7e6fd4871e2558305413a93f04e92c63828f4 # v1.1.0
+- uses: k2gl/composer-attest-action@cb538b75f6b3fce137a7e606d3b0ac0896cea723 # v1.1.1
 ```
 
 The Action builds and attests the release tarball and the exact dist zipball

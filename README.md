@@ -37,7 +37,9 @@ Run `make verify` from a fresh checkout to install locked dependencies, audit
 both dependency trees, build and check the site, run the API tests and execute
 the PHP example from the [Fluent Assertions 13 guide](content/guides/fluent-assertions-13.md).
 CI uses the same two targets (`verify-site` and `verify-api`), with additional
-container build and security checks.
+container build and security checks. Run `make verify-provenance` with curl, jq
+and an authenticated GitHub CLI to verify the published Composer dist example
+from the attestation guide, as CI also does.
 
 The content loader reads local sibling clones (`../{package}/README.md`) when
 present, and falls back to `raw.githubusercontent.com` — so it builds hermetically
