@@ -1,12 +1,16 @@
 .DEFAULT_GOAL := verify
-.PHONY: verify verify-site verify-api verify-provenance
+.PHONY: verify verify-site verify-api verify-provenance lint
 
 verify: verify-site verify-api
 
-verify-site:
+lint:
+	shellcheck scripts/*.sh
+
+verify-site: lint
 	pnpm install --frozen-lockfile
 	pnpm audit
 	pnpm test:readme-links
+	bash scripts/test-package-slugs.sh
 	pnpm build
 	bash scripts/check-dist.sh
 

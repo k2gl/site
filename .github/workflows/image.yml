@@ -221,31 +221,36 @@ jobs:
           # longer to come up than the site smoke above; until then Caddy answers
           # 502 for /api/*. Wait for health instead of racing the restart.
           for i in $(seq 1 18); do
-            curl -fsS --max-time 20 https://k2gl.com/api/health | grep -q '"ok":true' && break
+            if body=$(curl -fsS --max-time 20 https://k2gl.com/api/health) && grep -Fq '"ok":true' <<< "$body"; then
+              break
+            fi
             [ "$i" = 18 ] && { echo "api never became healthy"; exit 1; }
             sleep 5
           done
           # One real inspection end to end: decode + verify a signed DSSE fixture.
-          curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/dsse/inspect \
+          body=$(curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/dsse/inspect \
             -H 'content-type: application/json' \
-            --data @.github/smoke/dsse-inspect.json | grep -q '"verified":true'
+            --data @.github/smoke/dsse-inspect.json)
+          grep -Fq '"verified":true' <<< "$body"
           # SD-JWT: the RFC 9901 issuance example decodes with all disclosures intact.
-          curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/sd-jwt/inspect \
+          body=$(curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/sd-jwt/inspect \
             -H 'content-type: application/json' \
-            --data @.github/smoke/sd-jwt-inspect.json | grep -q '"given_name":"John"'
+            --data @.github/smoke/sd-jwt-inspect.json)
+          grep -Fq '"given_name":"John"' <<< "$body"
           # Attestation checker: dogfood on one of our own attested packages. Any
           # verdict is acceptable, and so is a 502 from the app itself: the cache
           # dies with the container, so right after a deploy this is the first
           # outbound request from the new box and Packagist/GitHub may not be
           # reachable yet (2026-09-11, 2026-09-14). Only a non-JSON answer fails.
           body=$(curl -sS --max-time 60 'https://k2gl.com/api/v1/composer/attestations?package=k2gl/dsse')
-          echo "$body" | grep -q '"ok":true' \
-            || echo "$body" | grep -q '"code":"upstream_error"' \
+          grep -Fq '"ok":true' <<< "$body" \
+            || grep -Fq '"code":"upstream_error"' <<< "$body" \
             || { echo "attestations: unexpected answer: $body"; exit 1; }
           # SSHSIG: a real ed25519 signature verifies against its allowed_signers.
-          curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/sshsig/verify \
+          body=$(curl -fsS --max-time 30 -X POST https://k2gl.com/api/v1/sshsig/verify \
             -H 'content-type: application/json' \
-            --data @.github/smoke/sshsig-verify.json | grep -q '"verified":true'
+            --data @.github/smoke/sshsig-verify.json)
+          grep -Fq '"verified":true' <<< "$body"
           echo "tools API smoke passed"
 
       - name: Warm the attestation cache
@@ -256,7 +261,9 @@ jobs:
           # past the per-IP rate limit, so visitors hit the cache instead of a
           # Packagist that this box cannot always reach. Detached: it takes a
           # couple of minutes and a failure there is not a failed deploy.
-          packages=$(for s in $(scripts/package-slugs.sh); do printf 'k2gl/%s ' "$s"; done)
+          catalog=$(scripts/package-slugs.sh)
+          read -r -a slugs <<< "$catalog"
+          packages=$(for s in "${slugs[@]}"; do printf 'k2gl/%s ' "$s"; done)
           ssh -i deploy_key -o StrictHostKeyChecking=accept-new "root@${VPS_HOST}" \
             "cd /opt/k2gl && docker compose exec -d api sh -c 'mkdir -p /tmp/k2gl-api && php bin/warm-cache.php $packages > /tmp/k2gl-api/warm.log 2>&1'"
           echo "warming: $packages"

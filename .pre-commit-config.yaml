@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: shellcheck
+        name: ShellCheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+      - id: readme-links
+        name: README link resolution
+        entry: pnpm test:readme-links
+        language: system
+        files: ^(src/loaders/readme-links\.mjs|scripts/readme-links\.test\.mjs)$
+        pass_filenames: false
