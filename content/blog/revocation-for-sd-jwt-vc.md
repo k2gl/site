@@ -37,7 +37,13 @@ call:
 use K2gl\TokenStatusList\StatusListResolver;
 use K2gl\TokenStatusList\StatusReference;
 
-$resolver = new StatusListResolver($psr18Client, $psr17RequestFactory, $statusIssuerKey, cache: $psr16Cache);
+$resolver = new StatusListResolver(
+    httpClient: $psr18Client,
+    requestFactory: $psr17RequestFactory,
+    key: $statusIssuerKey,
+    allowedUris: ['https://example.com/statuslists/1'],
+    cache: $psr16Cache,
+);
 
 $status = $resolver->check(StatusReference::fromClaim($credential->status()));
 $status->isValid();      // 0x00
@@ -45,8 +51,7 @@ $status->isInvalid();    // 0x01 — revoked
 $status->isSuspended();  // 0x02
 ```
 
-The resolver sends `Accept: application/statuslist+jwt`, follows redirects a
-bounded number of times, refuses any other content type, verifies the token
+The 2.x resolver requires trusted HTTPS URLs, sends `Accept: application/statuslist+jwt`, follows approved redirects a bounded number of times, refuses any other content type, verifies the token
 (allow-listed `alg`, no `crit`, signature, `sub` equal to the URI you asked for,
 time window), inflates the list under a size limit, and reads the index — an
 index past the end of the list is a rejection, not a `VALID`. With a PSR-16
@@ -78,13 +83,12 @@ PHP anywhere else, check what your limit actually does.
 
 ## With sd-jwt-vc
 
-The two packages are wired at the seam: `VerifiedSdJwtVc::status()` returns the
-claim, `StatusReference::fromClaim()` takes it. The
-[guide](/guides/check-credential-revocation) walks through both ends. Draft -19
-of SD-JWT VC, which `sd-jwt-vc` 2.0 tracks, also pins the Status List Token to
-the JWT form — the one implemented here; the CWT form is deliberately out of
-scope.
+As of SD-JWT VC 3.1, a `StatusListPolicy` enforces VALID status as part of
+credential verification. Configure the resolver separately for each trusted
+credential issuer, including the authorized status issuer key and HTTPS list
+URLs. The [guide](/guides/check-credential-revocation) walks through this setup
+and publishing a list. SD-JWT VC uses the JWT form of the Status List Token.
 
 ```bash
-composer require k2gl/token-status-list
+composer require k2gl/token-status-list:^2.0
 ```
