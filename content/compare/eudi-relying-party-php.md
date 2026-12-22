@@ -14,16 +14,18 @@ use K2gl\Dsse\PublicKey;
 use K2gl\SdJwt\KeyBinding;
 use K2gl\SdJwtVc\SdJwtVcVerifier;
 
-$verified = new SdJwtVcVerifier()->verifyPresentation(
-    $presentation,
-    PublicKey::fromJwk($issuerJwk),
-    KeyBinding::required(audience: 'https://you.example', nonce: $nonce, maxAgeSeconds: 300),
+$verified = (new SdJwtVcVerifier)->verifyPresentation(
+    presentation: $presentation,
+    issuerKeys: PublicKey::fromJwk($issuerJwk),
+    keyBinding: KeyBinding::required(audience: 'https://you.example', nonce: $nonce, maxAgeSeconds: 300),
 );
 ```
 
-Issuer keys can be pinned, taken from `x5c` chains, or discovered via the
-issuer's metadata; the `vct` and protected-claims rules of the SD-JWT VC spec are
-enforced. Walkthrough: [verify an SD-JWT VC presentation](/guides/verify-sd-jwt-vc-presentation).
+Issuer keys can be pinned, taken from validated `x5c` chains, or discovered via
+issuer metadata restricted to an allowlist. Version 3.0 requires an explicit
+certificate binding for an `iss` claim in the `x5c` mechanism and exposes the
+validated issuer certificate. The `vct` and protected-claims rules are enforced.
+Follow the [presentation verification guide](/guides/verify-sd-jwt-vc-presentation).
 
 ## Scope, honestly
 
