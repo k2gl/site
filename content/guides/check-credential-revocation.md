@@ -14,48 +14,65 @@ ends.
 ## Install
 
 ```bash
-composer require k2gl/sd-jwt-vc k2gl/token-status-list
+composer require k2gl/sd-jwt-vc:^3.1 k2gl/token-status-list:^2.0
 ```
 
-## Relying party: verify, then check
+## Relying party: enforce status during verification
 
-Verify the presentation first — the spec is explicit that an expired credential
-with a `VALID` status is still expired — then hand its `status` claim to the
-resolver:
+Set up the trusted credential issuer and its authorized status list provider.
+With SD-JWT VC 3.1, the status policy runs after the presentation has passed
+signature, key binding and other credential checks.
 
 ```php
 use K2gl\Dsse\PublicKey;
 use K2gl\SdJwt\KeyBinding;
 use K2gl\SdJwtVc\SdJwtVcVerifier;
+use K2gl\SdJwtVc\StaticIssuerKeys;
+use K2gl\SdJwtVc\StatusListPolicy;
 use K2gl\TokenStatusList\StatusListResolver;
-use K2gl\TokenStatusList\StatusReference;
+use K2gl\TokenStatusList\StatusListTokenVerifier;
 
-$credential = new SdJwtVcVerifier()->verifyPresentation(
-    $presentation,
-    PublicKey::fromJwk($issuerJwk),
-    KeyBinding::required(audience: 'https://you.example', nonce: $nonce),
-);
+$issuer = 'https://issuer.example.com';
+$issuerKeys = (new StaticIssuerKeys)
+    ->add($issuer, PublicKey::fromJwk($issuerJwk));
 
 $resolver = new StatusListResolver(
     httpClient: $psr18Client,
     requestFactory: $psr17RequestFactory,
     key: PublicKey::fromJwk($statusIssuerJwk),
-    cache: $psr16Cache, // optional: reuses the list for its ttl, bounded by exp
+    allowedUris: ['https://example.com/statuslists/1'],
+    verifier: new StatusListTokenVerifier(maxAgeSeconds: 86400),
+    cache: $psr16Cache,
 );
 
-$status = $resolver->check(StatusReference::fromClaim($credential->status()));
+$verifier = new SdJwtVcVerifier(
+    statusPolicy: new StatusListPolicy([$issuer => $resolver]),
+);
 
-$status->isValid();      // 0x00
-$status->isInvalid();    // 0x01 — revoked
-$status->isSuspended();  // 0x02
+$credential = $verifier->verifyPresentation(
+    $presentation,
+    $issuerKeys,
+    KeyBinding::required(audience: 'https://you.example', nonce: $nonce),
+);
 ```
 
-`check()` is the whole of the spec's validation section: GET the URI with
-`Accept: application/statuslist+jwt`, verify the Status List Token (typ, allowed
-algorithms, signature, `sub` equal to the referenced URI, `iat`/`exp`), inflate
-the list and read the index — an index beyond the list is a rejection, not a
-`VALID`. With a PSR-16 cache the token is reused for `ttl` seconds and verified
-again on every read.
+The verifier returns a credential only when the required status is VALID.
+A revoked or suspended credential, missing status, unknown list, or failed
+lookup raises `CredentialStatusRejected`. Configure the status issuer key and
+list URLs from local trust policy. Include approved redirect destinations, and
+configure the HTTP client to verify TLS, disable automatic redirects, and
+enforce download limits and timeouts. Select a maximum list age appropriate
+to the issuer's publication interval.
+
+For an application that handles status separately, call
+`$resolver->check(StatusReference::fromClaim($credential->status()))` once
+a status claim is present, then enforce the expected status. The resolver
+checks the signature, subject, time claims and index. Cached copies must
+still pass cryptographic verification and the original fetch-time TTL check.
+
+Historical resolution via `$resolver->fetch($uri, at: $timestamp)` requires
+a list valid at that timestamp, including its signed issuance and expiration
+times. The current cache is bypassed.
 
 ## Issuer: publish a list
 
@@ -87,7 +104,7 @@ reproduces the draft's test vectors byte for byte.
 
 ## Where it fits
 
-[`k2gl/sd-jwt-vc`](/packages/sd-jwt-vc) hands you the claim; the draft requires
+[`k2gl/sd-jwt-vc`](/packages/sd-jwt-vc) can enforce status during verification. The draft requires
 the Status List Token of an SD-JWT VC to be a JWT, which is the format this
 package implements (CWT is out of scope). Context: the
 [digital identity overview](/identity).

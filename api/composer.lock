@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "183b420032b9a9114de7d9fd780126d2",
+    "content-hash": "444a7112895e513c341c258baa65d3c8",
     "packages": [
         {
             "name": "k2gl/composer-attest",
@@ -282,16 +282,16 @@
         },
         {
             "name": "k2gl/sd-jwt-vc",
-            "version": "3.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sd-jwt-vc.git",
-                "reference": "476a551f331efd8d758ee5f64a2ffba0f74d6c42"
+                "reference": "363daeceb048a41ae5ea735323f506523781622c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sd-jwt-vc/zipball/476a551f331efd8d758ee5f64a2ffba0f74d6c42",
-                "reference": "476a551f331efd8d758ee5f64a2ffba0f74d6c42",
+                "url": "https://api.github.com/repos/k2gl/sd-jwt-vc/zipball/363daeceb048a41ae5ea735323f506523781622c",
+                "reference": "363daeceb048a41ae5ea735323f506523781622c",
                 "shasum": ""
             },
             "require": {
@@ -306,6 +306,7 @@
                 "k2gl/composer-attest": "^1.4",
                 "k2gl/composer-license-gate": "^1.0",
                 "k2gl/phpunit-fluent-assertions": "^12|^13",
+                "k2gl/token-status-list": "^2.0",
                 "nyholm/psr7": "^1.8",
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^10|^11|^12|^13"
@@ -313,7 +314,7 @@
             "suggest": {
                 "ext-openssl": "Required for ES256/RS256 signing and x5c certificate chain validation.",
                 "ext-sodium": "Required for EdDSA signing and verification.",
-                "k2gl/token-status-list": "To check the status claim (revocation) against a Token Status List."
+                "k2gl/token-status-list": "Install ^2.0 to enforce credential status with StatusListPolicy."
             },
             "type": "library",
             "extra": {
@@ -321,7 +322,8 @@
                     "mode": "enforce",
                     "require-attestation-for": [
                         "k2gl/sd-jwt",
-                        "k2gl/dsse"
+                        "k2gl/dsse",
+                        "k2gl/token-status-list"
                     ]
                 },
                 "k2gl-license-gate": {
@@ -369,8 +371,8 @@
                 "issues": "https://github.com/k2gl/sd-jwt-vc/issues",
                 "source": "https://github.com/k2gl/sd-jwt-vc"
             },
-            "time": "2026-12-22T02:33:40+00:00",
-            "published-time": "2026-12-22T02:35:43+00:00"
+            "time": "2026-12-22T14:27:44+00:00",
+            "published-time": "2026-12-22T14:29:58+00:00"
         },
         {
             "name": "k2gl/signed-note",

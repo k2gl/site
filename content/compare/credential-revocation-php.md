@@ -14,17 +14,26 @@ pure PHP:
 use K2gl\TokenStatusList\StatusListResolver;
 use K2gl\TokenStatusList\StatusReference;
 
-$resolver = new StatusListResolver($psr18Client, $psr17RequestFactory, $statusIssuerKey, cache: $psr16Cache);
+$resolver = new StatusListResolver(
+    httpClient: $psr18Client,
+    requestFactory: $psr17RequestFactory,
+    key: $statusIssuerKey,
+    allowedUris: ['https://example.com/statuslists/1'],
+    cache: $psr16Cache,
+);
 
 $resolver->check(StatusReference::fromClaim($credential->status()))->isValid();
 ```
 
-The token is verified fail-closed (typ, allowed algorithms, signature, subject,
+SD-JWT VC 3.1 also supports enforcing a VALID status directly through
+`StatusListPolicy` with an authorized resolver per credential issuer.
+
+The list token is verified (typ, allowed algorithms, signature, subject,
 time window), the list is inflated under a size limit, and an index outside the
 list is a rejection rather than a `VALID`. Walkthrough, issuer side included:
 [check whether a credential was revoked](/guides/check-credential-revocation).
 
-## What it is not
+## Credential validity
 
 It answers "is this credential still good according to its issuer?" — nothing
 else. Expiry is checked by the credential verifier, and a credential that is
