@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "364a71ebeb6d0f333b53c37557f08e68",
+    "content-hash": "183b420032b9a9114de7d9fd780126d2",
     "packages": [
         {
             "name": "k2gl/composer-attest",
@@ -282,16 +282,16 @@
         },
         {
             "name": "k2gl/sd-jwt-vc",
-            "version": "2.1.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sd-jwt-vc.git",
-                "reference": "2e264acb25ba9607eb955ec8556be0cd90b1c15c"
+                "reference": "476a551f331efd8d758ee5f64a2ffba0f74d6c42"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sd-jwt-vc/zipball/2e264acb25ba9607eb955ec8556be0cd90b1c15c",
-                "reference": "2e264acb25ba9607eb955ec8556be0cd90b1c15c",
+                "url": "https://api.github.com/repos/k2gl/sd-jwt-vc/zipball/476a551f331efd8d758ee5f64a2ffba0f74d6c42",
+                "reference": "476a551f331efd8d758ee5f64a2ffba0f74d6c42",
                 "shasum": ""
             },
             "require": {
@@ -303,7 +303,7 @@
                 "psr/http-message": "^1.1|^2.0"
             },
             "require-dev": {
-                "k2gl/composer-attest": "^1.1",
+                "k2gl/composer-attest": "^1.4",
                 "k2gl/composer-license-gate": "^1.0",
                 "k2gl/phpunit-fluent-assertions": "^12|^13",
                 "nyholm/psr7": "^1.8",
@@ -318,7 +318,11 @@
             "type": "library",
             "extra": {
                 "k2gl-attest": {
-                    "mode": "warn"
+                    "mode": "enforce",
+                    "require-attestation-for": [
+                        "k2gl/sd-jwt",
+                        "k2gl/dsse"
+                    ]
                 },
                 "k2gl-license-gate": {
                     "mode": "warn",
@@ -365,7 +369,8 @@
                 "issues": "https://github.com/k2gl/sd-jwt-vc/issues",
                 "source": "https://github.com/k2gl/sd-jwt-vc"
             },
-            "time": "2026-12-18T02:55:43+00:00"
+            "time": "2026-12-22T02:33:40+00:00",
+            "published-time": "2026-12-22T02:35:43+00:00"
         },
         {
             "name": "k2gl/signed-note",
@@ -967,7 +972,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00"
+            "time": "2023-09-23T14:17:50+00:00",
+            "published-time": "2023-09-23T14:18:12+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -1022,7 +1028,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00"
+            "time": "2024-04-15T12:06:14+00:00",
+            "published-time": "2024-05-10T07:32:19+00:00"
         },
         {
             "name": "psr/http-message",
@@ -1075,7 +1082,8 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00"
+            "time": "2023-04-04T09:54:51+00:00",
+            "published-time": "2023-04-04T09:55:35+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
