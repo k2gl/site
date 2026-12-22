@@ -12,6 +12,11 @@
             ]
         },
         {
+            "name": "K2gl\\SdJwtVc\\Exception\\CredentialStatusRejected",
+            "kind": "class",
+            "methods": []
+        },
+        {
             "name": "K2gl\\SdJwtVc\\Exception\\InvalidSdJwtVcException",
             "kind": "class",
             "methods": []
@@ -79,7 +84,7 @@
             "name": "K2gl\\SdJwtVc\\SdJwtVcVerifier",
             "kind": "class",
             "methods": [
-                "__construct( array $allowedAlgorithms = SdJwtVerifier::DEFAULT_ALGORITHMS, array $allowedHashAlgorithms = SdJwtVerifier::DEFAULT_HASH_ALGORITHMS, ?int $clock = null, int $clockLeewaySeconds = 0, private readonly bool $acceptLegacyType = false, private readonly ?TypeMetadataResolver $typeMetadata = null, )",
+                "__construct( array $allowedAlgorithms = SdJwtVerifier::DEFAULT_ALGORITHMS, array $allowedHashAlgorithms = SdJwtVerifier::DEFAULT_HASH_ALGORITHMS, ?int $clock = null, int $clockLeewaySeconds = 0, private readonly bool $acceptLegacyType = false, private readonly ?TypeMetadataResolver $typeMetadata = null, private readonly ?StatusListPolicy $statusPolicy = null, )",
                 "verify(SdJwt|string $sdJwtVc, IssuerKeyResolver|Verifier $issuerKeys): VerifiedSdJwtVc",
                 "verifyPresentation( SdJwt|string $presentation, IssuerKeyResolver|Verifier $issuerKeys, KeyBinding $keyBinding, ): VerifiedSdJwtVc",
                 "assertTypeList(mixed $value): void"
@@ -100,6 +105,14 @@
             "methods": [
                 "add(string $vct, string $json): self",
                 "resolve(string $vct, ?string $integrity): TypeMetadata"
+            ]
+        },
+        {
+            "name": "K2gl\\SdJwtVc\\StatusListPolicy",
+            "kind": "class",
+            "methods": [
+                "__construct(private readonly array|Closure $resolvers)",
+                "assertValid(VerifiedSdJwtVc $credential): void"
             ]
         },
         {

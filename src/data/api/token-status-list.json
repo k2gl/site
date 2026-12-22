@@ -66,7 +66,7 @@
             "name": "K2gl\\TokenStatusList\\StatusListResolver",
             "kind": "class",
             "methods": [
-                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly Verifier|KeyResolver $key, private readonly StatusListTokenVerifier $verifier = new StatusListTokenVerifier, private readonly ?CacheInterface $cache = null, private readonly int $maxRedirects = 3, )",
+                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly Verifier|KeyResolver $key, private readonly array $allowedUris, private readonly StatusListTokenVerifier $verifier = new StatusListTokenVerifier, private readonly ?CacheInterface $cache = null, private readonly int $maxRedirects = 3, private readonly int $maxResponseBytes = 32 * 1024 * 1024, )",
                 "check(StatusReference $reference): Status",
                 "fetch(string $uri, ?int $at = null): StatusListToken"
             ]
@@ -102,8 +102,8 @@
             "name": "K2gl\\TokenStatusList\\StatusListTokenVerifier",
             "kind": "class",
             "methods": [
-                "__construct( private readonly array $allowedAlgorithms = self::DEFAULT_ALGORITHMS, private readonly ?int $clock = null, private readonly int $clockLeewaySeconds = 0, private readonly int $maxListBytes = StatusList::DEFAULT_MAX_BYTES, )",
-                "verify(string $compact, Verifier|KeyResolver $key, ?string $expectedUri = null): StatusListToken",
+                "__construct( private readonly array $allowedAlgorithms = self::DEFAULT_ALGORITHMS, private readonly ?int $clock = null, private readonly int $clockLeewaySeconds = 0, private readonly int $maxListBytes = StatusList::DEFAULT_MAX_BYTES, private readonly ?int $maxAgeSeconds = null, )",
+                "verify(string $compact, Verifier|KeyResolver $key, ?string $expectedUri = null, ?int $at = null): StatusListToken",
                 "now(): int"
             ]
         },
