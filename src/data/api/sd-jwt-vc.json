@@ -50,7 +50,7 @@
             "name": "K2gl\\SdJwtVc\\JwtVcIssuerMetadata",
             "kind": "class",
             "methods": [
-                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly UrlPolicy $urlPolicy = new UrlPolicy, private readonly int $maxRedirects = 3, private readonly int $maxBytes = 1024 * 1024, )",
+                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly UrlPolicy $urlPolicy = new UrlPolicy, private readonly int $maxRedirects = 3, private readonly int $maxBytes = 1024 * 1024, private readonly ?array $allowedIssuers = null, )",
                 "resolve(?string $issuer, stdClass $header): Verifier",
                 "wellKnownUrl(string $issuer): string"
             ]
@@ -130,11 +130,12 @@
             "name": "K2gl\\SdJwtVc\\VerifiedSdJwtVc",
             "kind": "class",
             "methods": [
-                "__construct( private readonly VerifiedSdJwt $inner, private readonly ?ResolvedTypeMetadata $typeMetadata = null, )",
+                "__construct( private readonly VerifiedSdJwt $inner, private readonly ?ResolvedTypeMetadata $typeMetadata = null, private readonly ?OpenSSLCertificate $issuerCertificate = null, )",
                 "typeMetadata(): ?ResolvedTypeMetadata",
                 "vct(): string",
                 "alsoKnownAsTypes(): array",
                 "issuer(): ?string",
+                "issuerCertificate(): ?OpenSSLCertificate",
                 "status(): ?stdClass",
                 "payload(): stdClass",
                 "claims(): array",
@@ -144,11 +145,20 @@
             ]
         },
         {
+            "name": "K2gl\\SdJwtVc\\X5cIssuerKey",
+            "kind": "class",
+            "methods": [
+                "__construct( private readonly Verifier $key, private readonly OpenSSLCertificate $certificate, )",
+                "certificate(): OpenSSLCertificate",
+                "verify(string $message, string $signature): bool"
+            ]
+        },
+        {
             "name": "K2gl\\SdJwtVc\\X5cIssuerKeys",
             "kind": "class",
             "methods": [
-                "__construct(array $trustedCertificates, private readonly ?int $clock = null)",
-                "resolve(?string $issuer, stdClass $header): Verifier"
+                "__construct(array $trustedCertificates, ?int $clock = null, array $issuerCertificates = [])",
+                "resolve(?string $issuer, stdClass $header): X5cIssuerKey"
             ]
         }
     ]
