@@ -14,7 +14,7 @@ ends.
 ## Install
 
 ```bash
-composer require k2gl/sd-jwt-vc:^3.1 k2gl/token-status-list:^2.0
+composer require k2gl/sd-jwt-vc:^3.2 k2gl/token-status-list:^2.1
 ```
 
 ## Relying party: enforce status during verification
@@ -101,6 +101,23 @@ $claims['status'] = new StatusReference('https://example.com/statuslists/1', ind
 Use `bits: 2` when you need `SUSPENDED`; 4 or 8 bits for application-specific
 statuses. The list is packed from the least significant bit, and the encoding
 reproduces the draft's test vectors byte for byte.
+
+## Prefetch for offline verification
+
+Token Status List 2.1 supports the Status List Aggregation document
+(`{"status_lists": ["https://example.com/statuslists/1"]}`). Put its HTTPS
+URL, every permitted list URL and any approved redirect destination in
+`allowedUris`. A scheduled job can call `$resolver->prefetch($aggregationUri)`
+while connected and inspect the returned `failures`.
+
+Set `cacheOnly: true` on `StatusListPolicy` to require a fresh, verified
+cached list during presentation verification. A missing or stale list
+rejects the presentation without an HTTP status lookup. Use locally
+trusted keys and type metadata for a fully offline relying party.
+
+Follow the [complete offline verification example](/guides/offline-credential-verification)
+to issue a credential, verify a holder-bound presentation, and reject it
+after revocation.
 
 ## Where it fits
 
