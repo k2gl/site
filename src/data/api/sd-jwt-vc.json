@@ -55,7 +55,7 @@
             "name": "K2gl\\SdJwtVc\\JwtVcIssuerMetadata",
             "kind": "class",
             "methods": [
-                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly UrlPolicy $urlPolicy = new UrlPolicy, private readonly int $maxRedirects = 3, private readonly int $maxBytes = 1024 * 1024, private readonly ?array $allowedIssuers = null, )",
+                "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly UrlPolicy $urlPolicy = new UrlPolicy, private readonly int $maxRedirects = 3, private readonly int $maxBytes = 1024 * 1024, private readonly ?array $allowedIssuers = null, private readonly int $maxCacheAgeSeconds = 0, private readonly int $maxCachedIssuers = 64, )",
                 "resolve(?string $issuer, stdClass $header): Verifier",
                 "wellKnownUrl(string $issuer): string"
             ]
@@ -111,7 +111,7 @@
             "name": "K2gl\\SdJwtVc\\StatusListPolicy",
             "kind": "class",
             "methods": [
-                "__construct(private readonly array|Closure $resolvers)",
+                "__construct( private readonly array|Closure $resolvers, private readonly bool $cacheOnly = false, )",
                 "assertValid(VerifiedSdJwtVc $credential): void"
             ]
         },

@@ -63,12 +63,23 @@
             ]
         },
         {
+            "name": "K2gl\\TokenStatusList\\StatusListPrefetchResult",
+            "kind": "class",
+            "methods": [
+                "__construct( public readonly array $cached, public readonly array $failures, )",
+                "isComplete(): bool"
+            ]
+        },
+        {
             "name": "K2gl\\TokenStatusList\\StatusListResolver",
             "kind": "class",
             "methods": [
                 "__construct( private readonly ClientInterface $httpClient, private readonly RequestFactoryInterface $requestFactory, private readonly Verifier|KeyResolver $key, private readonly array $allowedUris, private readonly StatusListTokenVerifier $verifier = new StatusListTokenVerifier, private readonly ?CacheInterface $cache = null, private readonly int $maxRedirects = 3, private readonly int $maxResponseBytes = 32 * 1024 * 1024, )",
                 "check(StatusReference $reference): Status",
-                "fetch(string $uri, ?int $at = null): StatusListToken"
+                "fetch(string $uri, ?int $at = null): StatusListToken",
+                "checkCached(StatusReference $reference): Status",
+                "fetchAggregation(string $uri, int $maxLists = 100): array",
+                "prefetch(string $aggregationUri, int $maxLists = 100): StatusListPrefetchResult"
             ]
         },
         {
