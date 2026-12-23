@@ -21,6 +21,7 @@ verify-api:
 	cd api && composer audit --locked
 	cd api && php vendor/bin/phpunit
 	bash scripts/test-fluent-guide.sh
+	bash scripts/test-offline-credential-guide.sh
 	@if grep -rnE '(self::|static::|\$$this->|Assert::)assert[A-Za-z]*\(|->expectException' api/tests; then \
 		echo "Tests must use fluent fact()/throws(), not native PHPUnit assertions."; exit 1; \
 	fi
