@@ -192,12 +192,7 @@ jobs:
           # rolled out from there; this job only pulls images and restarts.
           # Shipping deploy/docker-compose.yml from here overwrote a newer file
           # on the host and silently downgraded the backup service (2026-09-10).
-          ssh -i deploy_key -o StrictHostKeyChecking=accept-new "root@${VPS_HOST}" 'set -e
-            cd /opt/k2gl
-            docker compose pull
-            docker compose up -d --remove-orphans
-            sleep 5
-            docker compose ps'
+          scripts/deploy-vps.sh "$VPS_HOST" deploy_key
 
       - name: Smoke the live site
         run: |
@@ -264,6 +259,10 @@ jobs:
           catalog=$(scripts/package-slugs.sh)
           read -r -a slugs <<< "$catalog"
           packages=$(for s in "${slugs[@]}"; do printf 'k2gl/%s ' "$s"; done)
-          ssh -i deploy_key -o StrictHostKeyChecking=accept-new "root@${VPS_HOST}" \
-            "cd /opt/k2gl && docker compose exec -d api sh -c 'mkdir -p /tmp/k2gl-api && php bin/warm-cache.php $packages > /tmp/k2gl-api/warm.log 2>&1'"
-          echo "warming: $packages"
+          if ssh -i deploy_key -o StrictHostKeyChecking=accept-new -o BatchMode=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 "root@${VPS_HOST}" \
+            "cd /opt/k2gl && docker compose exec -d api sh -c 'mkdir -p /tmp/k2gl-api && php bin/warm-cache.php $packages > /tmp/k2gl-api/warm.log 2>&1'"; then
+            echo "warming: $packages"
+          else
+            echo "::warning::Could not warm the attestation cache"
+          fi

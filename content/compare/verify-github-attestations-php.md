@@ -20,7 +20,9 @@ composer require k2gl/sigstore-verify
 
 [`k2gl/composer-attest`](/packages/composer-attest) is a Composer plugin that does
 this automatically as you install dependencies — it hashes each package's dist,
-asks GitHub for an attestation bound to that digest, and verifies it.
+asks GitHub for a build-provenance attestation bound to that digest, and verifies it.
+The release provenance policy in Composer Attest 1.5 can additionally pin a
+workflow and the immutable source commit from Composer's metadata.
 
 ```bash
 composer require --dev k2gl/composer-attest
@@ -30,5 +32,5 @@ composer require --dev k2gl/composer-attest
 
 The verifier is cross-checked against GitHub's own `gh attestation verify`
 (sigstore-go): on a real attested package both agree — verified on the clean
-artifact, rejected on a tampered one. Two independent implementations, same verdict.
+artifact and matching source commit, rejected on tampered bytes and an incorrect source commit.
 See the [walkthrough](/blog/verify-composer-provenance).
