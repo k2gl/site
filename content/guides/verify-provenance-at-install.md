@@ -12,7 +12,7 @@ published dist archives of installed dependencies.
 ## Install
 
 ```bash
-composer require --dev k2gl/composer-attest:^1.4
+composer require --dev k2gl/composer-attest:^1.5
 ```
 
 Composer will ask to trust the plugin the first time (it runs during install).
@@ -28,7 +28,9 @@ Set the policy in your root `composer.json`:
   "extra": {
     "k2gl-attest": {
       "mode": "enforce",
-      "require-attestation-for": ["k2gl/enum"]
+      "require-release-provenance-for": {
+        "k2gl/enum": "k2gl/enum/.github/workflows/attest.yml"
+      }
     }
   }
 }
@@ -37,11 +39,19 @@ Set the policy in your root `composer.json`:
 - `mode`: `warn` (report only), `enforce` (fail the install on a bad attestation),
   or `off`. Missing required attestations and verification errors also fail
   under `enforce`.
-- `require-attestation-for`: require attestations for exact, lowercase package
-  names. The example requires provenance for `k2gl/enum`. Missing attestations
-  are allowed for other packages, while invalid attestations still fail.
+- `require-release-provenance-for` requires an attestation from the named
+  repository and workflow, with a certificate-backed source commit matching
+  Composer's reference. The example pins the release workflow of `k2gl/enum`.
+- `require-attestation-for` requires provenance for exact, lowercase package
+  names when you do not need the additional workflow and source commit policy.
+  Other packages may have no provenance attestation.
 - `require-attestation`: set to `true` to require attestations for every
   verifiable GitHub dist. Defaults to `false`.
+
+The plugin works alongside Composer's
+[native dependency policies](https://getcomposer.org/doc/06-config.md#policy)
+and [Composer License Gate](/packages/composer-license-gate). They check
+advisories, provenance and declared licenses at their respective stages.
 
 ## Try a mixed set of dependencies
 
@@ -53,16 +63,17 @@ without an attestation.
 ```sh
 composer init --name=example/provenance --no-interaction
 composer config allow-plugins.k2gl/composer-attest true
-composer require --dev 'k2gl/composer-attest:^1.4' --no-interaction --prefer-dist
+composer require --dev 'k2gl/composer-attest:^1.5' --no-interaction --prefer-dist
 composer config extra.k2gl-attest.mode enforce
-composer config --json extra.k2gl-attest.require-attestation-for '["k2gl/enum"]'
+composer config --json extra.k2gl-attest.require-release-provenance-for '{"k2gl/enum":"k2gl/enum/.github/workflows/attest.yml"}'
 composer require 'k2gl/enum:2.4.1' 'psr/log:3.0.2' --no-interaction --prefer-dist
 composer attest
 ```
 
-Both commands succeed. You can then add `psr/log` to the required list to see
-`composer attest` fail on the missing attestation. CI runs the example above
-against the published packages.
+Both commands succeed. Change the configured workflow to a different workflow
+in the repository to see `composer attest` reject the otherwise valid signature.
+Add `psr/log` to `require-attestation-for` to require provenance for that package
+as well. CI runs this example against the published packages.
 
 ## What you'll see
 
@@ -92,7 +103,10 @@ On each package download the plugin hashes the dist, asks GitHub for an attestat
 bound to that digest, and verifies the Sigstore bundle with
 [`k2gl/sigstore-verify`](/packages/sigstore-verify) — checking the certificate
 chain, transparency-log inclusion, and that the signing identity is a GitHub
-Actions workflow of the package's own repository.
+Actions workflow of the package's own repository. The verified in-toto
+statement must carry a SLSA build-provenance predicate for the artifact.
+With the release policy enabled, the verifier also checks the source repository
+and immutable commit recorded in the signing certificate.
 
 To attest your **own** Composer packages, see
 [Attest your own Composer package](/guides/attest-your-package) and the

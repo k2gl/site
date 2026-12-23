@@ -4,27 +4,28 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "444a7112895e513c341c258baa65d3c8",
+    "content-hash": "b44f9b7b159e650b09c5254fe8f17ad8",
     "packages": [
         {
             "name": "k2gl/composer-attest",
-            "version": "1.4.0",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/composer-attest.git",
-                "reference": "4934530fb7e0797c7fa112c9f3e1a0429111d8a8"
+                "reference": "608437499d4530c8280c3965a67096e24a381438"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/composer-attest/zipball/4934530fb7e0797c7fa112c9f3e1a0429111d8a8",
-                "reference": "4934530fb7e0797c7fa112c9f3e1a0429111d8a8",
+                "url": "https://api.github.com/repos/k2gl/composer-attest/zipball/608437499d4530c8280c3965a67096e24a381438",
+                "reference": "608437499d4530c8280c3965a67096e24a381438",
                 "shasum": ""
             },
             "require": {
                 "composer-plugin-api": "^2.0",
                 "ext-json": "*",
                 "k2gl/dsse": "^1.3",
-                "k2gl/sigstore-verify": "^1.4",
+                "k2gl/in-toto-attestation": "^1.0",
+                "k2gl/sigstore-verify": "^1.7",
                 "k2gl/slsa-provenance": "^1.3",
                 "php": ">=8.1"
             },
@@ -69,8 +70,8 @@
                 "issues": "https://github.com/k2gl/composer-attest/issues",
                 "source": "https://github.com/k2gl/composer-attest"
             },
-            "time": "2026-12-21T14:10:34+00:00",
-            "published-time": "2026-12-21T14:12:42+00:00"
+            "time": "2026-12-23T03:54:28+00:00",
+            "published-time": "2026-12-23T03:57:06+00:00"
         },
         {
             "name": "k2gl/dsse",
@@ -458,16 +459,16 @@
         },
         {
             "name": "k2gl/sigstore-verify",
-            "version": "1.6.3",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sigstore-verify.git",
-                "reference": "af0f9b53d3806d531600a522f03ba10e0ca00456"
+                "reference": "069c0cf29dacbcea1e5fef8626876d67193d99c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/af0f9b53d3806d531600a522f03ba10e0ca00456",
-                "reference": "af0f9b53d3806d531600a522f03ba10e0ca00456",
+                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/069c0cf29dacbcea1e5fef8626876d67193d99c0",
+                "reference": "069c0cf29dacbcea1e5fef8626876d67193d99c0",
                 "shasum": ""
             },
             "require": {
@@ -530,8 +531,8 @@
                 "issues": "https://github.com/k2gl/sigstore-verify/issues",
                 "source": "https://github.com/k2gl/sigstore-verify"
             },
-            "time": "2026-12-21T14:27:06+00:00",
-            "published-time": "2026-12-21T14:29:20+00:00"
+            "time": "2026-12-23T03:44:53+00:00",
+            "published-time": "2026-12-23T03:47:10+00:00"
         },
         {
             "name": "k2gl/slsa-provenance",

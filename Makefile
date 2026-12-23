@@ -11,6 +11,7 @@ verify-site: lint
 	pnpm audit
 	pnpm test:readme-links
 	bash scripts/test-package-slugs.sh
+	bash scripts/test-deploy-vps.sh
 	pnpm build
 	bash scripts/check-dist.sh
 
