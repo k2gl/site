@@ -10,7 +10,7 @@
             "kind": "class",
             "methods": [
                 "__construct( private readonly Closure $fetch, private readonly TrustedRoot $trustedRoot, private readonly Policy $policy, )",
-                "verify(string $owner, string $repo, string $artifactPath): VerificationResult"
+                "verify( string $owner, string $repo, string $artifactPath, ?string $packageName = null, ?string $sourceReference = null, ): VerificationResult"
             ]
         },
         {
@@ -43,7 +43,7 @@
             "name": "K2gl\\ComposerAttest\\Policy",
             "kind": "class",
             "methods": [
-                "__construct( public readonly string $mode = self::MODE_WARN, public readonly bool $requireAttestation = false, public readonly string $issuer = self::DEFAULT_ISSUER, public readonly bool $emitVsa = false, public readonly string $vsaDir = self::DEFAULT_VSA_DIR, public readonly ?string $vsaSignKey = null, public readonly array $requireAttestationFor = [], )",
+                "__construct( public readonly string $mode = self::MODE_WARN, public readonly bool $requireAttestation = false, public readonly string $issuer = self::DEFAULT_ISSUER, public readonly bool $emitVsa = false, public readonly string $vsaDir = self::DEFAULT_VSA_DIR, public readonly ?string $vsaSignKey = null, public readonly array $requireAttestationFor = [], public readonly array $requireReleaseProvenanceFor = [], )",
                 "fromExtra(array $extra): self",
                 "requiresAttestation(string $package): bool",
                 "isExplicitlyRequired(string $package): bool",

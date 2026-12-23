@@ -87,11 +87,12 @@
             "name": "K2gl\\Sigstore\\IdentityPolicy",
             "kind": "class",
             "methods": [
-                "__construct( public readonly string $san, public readonly string $issuer, private readonly bool $sanIsRegex = false, )",
+                "__construct( public readonly string $san, public readonly string $issuer, private readonly bool $sanIsRegex = false, public readonly ?string $sourceRepository = null, public readonly ?string $sourceDigest = null, public readonly ?string $sourceRef = null, )",
                 "sanRegex(string $pattern, string $issuer): self",
                 "githubActions(string $repository, ?string $workflow = null, ?string $ref = null): self",
                 "gitlabCi( string $projectPath, ?string $ciConfigPath = null, ?string $ref = null, string $host = 'gitlab.com', ): self",
-                "verify(array $subjectAlternativeNames, ?string $issuer): void"
+                "withSource(string $repository, string $digest, ?string $ref = null): self",
+                "verify( array $subjectAlternativeNames, ?string $issuer, ?string $sourceRepository = null, ?string $sourceDigest = null, ?string $sourceRef = null, ): void"
             ]
         },
         {
