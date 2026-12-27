@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9894bd10301b1d5911b755736075c784",
+    "content-hash": "c64495027944e31c2a059b82dc0d034a",
     "packages": [
         {
             "name": "k2gl/composer-attest",
@@ -1178,16 +1178,16 @@
     "packages-dev": [
         {
             "name": "k2gl/phpunit-fluent-assertions",
-            "version": "13.0.0",
+            "version": "13.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/phpunit-fluent-assertions.git",
-                "reference": "12b76813621b35bd6275f115615bdc764c9a8718"
+                "reference": "d825b0552a5dbbb583a97053ae6b7038e471fa44"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/phpunit-fluent-assertions/zipball/12b76813621b35bd6275f115615bdc764c9a8718",
-                "reference": "12b76813621b35bd6275f115615bdc764c9a8718",
+                "url": "https://api.github.com/repos/k2gl/phpunit-fluent-assertions/zipball/d825b0552a5dbbb583a97053ae6b7038e471fa44",
+                "reference": "d825b0552a5dbbb583a97053ae6b7038e471fa44",
                 "shasum": ""
             },
             "require": {
@@ -1235,7 +1235,8 @@
                 "issues": "https://github.com/k2gl/phpunit-fluent-assertions/issues",
                 "source": "https://github.com/k2gl/phpunit-fluent-assertions"
             },
-            "time": "2026-12-16T14:36:35+00:00"
+            "time": "2026-12-27T16:33:44+00:00",
+            "published-time": "2026-12-27T16:35:06+00:00"
         },
         {
             "name": "k2gl/token-status-list",

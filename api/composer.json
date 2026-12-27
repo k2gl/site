@@ -23,7 +23,7 @@
         "k2gl/sshsig": "^1.1"
     },
     "require-dev": {
-        "k2gl/phpunit-fluent-assertions": "^13.0",
+        "k2gl/phpunit-fluent-assertions": "^13.1",
         "k2gl/token-status-list": "^2.1",
         "nyholm/psr7": "^1.8",
         "phpunit/phpunit": "^13.0",

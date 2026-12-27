@@ -11,7 +11,7 @@ assertions that describe it. Version 13 requires PHP 8.4.1 or later and PHPUnit 
 Install it in your test dependencies.
 
 ```sh
-composer require --dev phpunit/phpunit:^13.0 k2gl/phpunit-fluent-assertions:^13.0
+composer require --dev phpunit/phpunit:^13.0 k2gl/phpunit-fluent-assertions:^13.1
 ```
 
 ## A complete example
@@ -25,6 +25,7 @@ package.
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\TestCase;
 
 use function K2gl\PHPUnitFluentAssertions\fact;
@@ -75,6 +76,17 @@ final class FluentAssertionsGuideTest extends TestCase
         fact([['id' => 42]])
             ->hasSingleItem(inspect: fn (array $row) => fact($row['id'])->is(42));
     }
+
+    public function testCollectionDiagnostics(): void
+    {
+        $permissions = ['read', 'read'];
+        fact(fn () => fact($permissions)->containsExactlyInAnyOrder(['read', 'write']))
+            ->throws(AssertionFailedError::class, "Missing 'write' at expected key 1. Unexpected 'read' at actual key 1.");
+
+        $response = ['profile' => ['id' => '42'], 'trace' => 'example'];
+        fact(fn () => fact($response)->arrayContainsAssociativeArray(['profile' => ['id' => 42]]))
+            ->throws(AssertionFailedError::class, "Failed at ['profile']['id']. Expected 42, got '42'.");
+    }
 }
 ```
 
@@ -101,6 +113,17 @@ vendor/bin/phpunit tests/FluentAssertionsGuideTest.php
   `containsExactlyInAnyOrder()` requires strict equality and the exact number
   of occurrences of each value. `hasSingleItem()` checks cardinality with
   an optional callback for further assertions.
+
+## Reading a collection failure
+
+Version 13.1 shows which occurrence is missing and which one is unexpected
+in an unordered comparison. In the example above, the first `read` matches.
+The second `read` occupies the slot where a distinct `write` was expected.
+
+For a nested array subset, the message points to `['profile']['id']` and
+shows the expected integer and the actual string. Unrelated response fields
+stay out of the message. If `mapsTo()` fails on an associative array, the
+source key accompanies the mapped index so you can find the original row.
 
 ## Upgrading from version 12
 
