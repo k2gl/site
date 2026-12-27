@@ -10,7 +10,7 @@ RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --ign
 
 FROM dunglas/frankenphp:1-php8.5@sha256:b4d48156eddb8f24b56b27f19d046745d2b27c7a576f2d762c31d02937361e93
 
-RUN php -m | grep -qi openssl && php -m | grep -qi sodium
+RUN php -m | grep -qi openssl && php -m | grep -qi sodium && php -m | grep -qi zlib
 
 WORKDIR /app
 COPY --from=deps /app/vendor vendor/

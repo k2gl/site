@@ -29,6 +29,7 @@ for f in \
   dist/tools.html \
   dist/tools/dsse.html \
   dist/tools/sigstore-bundle.html \
+  dist/tools/token-status-list.html \
   dist/tools/sd-jwt.html \
   dist/tools/composer-attestations.html \
   dist/tools/sshsig.html \
@@ -41,5 +42,7 @@ done
 grep -Fq 'https://github.com/k2gl/dsse/blob/main/docs/verifying-envelopes.md' dist/packages/dsse.html
 grep -Fq 'https://github.com/k2gl/dsse/blob/main/docs/verifying-envelopes.md' dist/packages/dsse.md
 grep -Fq 'id="usage"' dist/packages/dsse.html
+grep -Fq 'href="/tools/token-status-list"' dist/packages/token-status-list.html
+grep -Fq 'href="/tools/token-status-list"' dist/guides/check-credential-revocation.html
 echo "all key routes present"
 grep -Fq 'href="/guides/fluent-assertions-13"' dist/packages/phpunit-fluent-assertions.html

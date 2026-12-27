@@ -34,6 +34,13 @@ export const TOOLS: Tool[] = [
     live: true,
   },
   {
+    slug: 'token-status-list',
+    name: 'Token Status List inspector',
+    short: 'Status list',
+    blurb: 'Look up an index in a signed status list and verify the list against a trusted public key and URI.',
+    live: true,
+  },
+  {
     slug: 'composer-attestations',
     name: 'Composer attestation checker',
     short: 'Attestations',

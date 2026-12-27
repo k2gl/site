@@ -1,0 +1,6 @@
+{
+    "token": "eyJraWQiOiJleGFtcGxlLTEiLCJhbGciOiJFZERTQSIsInR5cCI6InN0YXR1c2xpc3Qrand0In0.eyJzdWIiOiJodHRwczovL2lzc3Vlci5leGFtcGxlL3N0YXR1cy8xIiwiaWF0IjoxNzY3MjI1NjAwLCJzdGF0dXNfbGlzdCI6eyJiaXRzIjo0LCJsc3QiOiJlTm9UTU9KZ29BUUFBQkotQUVzIiwiYWdncmVnYXRpb25fdXJpIjoiaHR0cHM6Ly9pc3N1ZXIuZXhhbXBsZS9zdGF0dXMvYWdncmVnYXRpb24ifX0.3GmxBAzPIWEmg5Aohg4jxRtsMYiLOslGnrE9hCVn2w8g60zOP4zDDHRjYesZimv6tALVjbYfVudt4F2U7M18AQ",
+    "index": 2,
+    "expectedUri": "https://issuer.example/status/1",
+    "publicKey": "{\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"x\":\"LKmtFEabsXDoF8LeKXz6BDcVZWYgOg2ujhK8s3BgxjI\"}"
+}

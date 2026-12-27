@@ -10,6 +10,7 @@ use App\Endpoint\SdJwtInspect;
 use App\Endpoint\SdJwtIssue;
 use App\Endpoint\SigstoreInspect;
 use App\Endpoint\SshsigVerify;
+use App\Endpoint\TokenStatusListInspect;
 use App\Http\Input;
 use App\Http\JsonResponse;
 use App\RateLimiter;
@@ -33,6 +34,12 @@ return [
         RateLimiter::guard(bucket: 'inspect', capacity: 20, refillPerMinute: 10.0);
 
         return JsonResponse::ok(new SdJwtInspect()->handle(Input::json()));
+    },
+
+    'POST /api/v1/token-status-list/inspect' => static function (): JsonResponse {
+        RateLimiter::guard(bucket: 'inspect', capacity: 20, refillPerMinute: 10.0);
+
+        return JsonResponse::ok(new TokenStatusListInspect()->handle(Input::json()));
     },
 
     'POST /api/v1/sshsig/verify' => static function (): JsonResponse {
