@@ -24,6 +24,13 @@
             "methods": []
         },
         {
+            "name": "K2gl\\PHPUnitFluentAssertions\\Support\\ArrayValue",
+            "kind": "class",
+            "methods": [
+                "describe(mixed $value): string"
+            ]
+        },
+        {
             "name": "K2gl\\PHPUnitFluentAssertions\\Support\\JsonComparison",
             "kind": "class",
             "methods": [
@@ -36,7 +43,7 @@
             "name": "K2gl\\PHPUnitFluentAssertions\\Support\\SubsetMatcher",
             "kind": "class",
             "methods": [
-                "matches(array $document, array $subset): bool",
+                "difference(array $document, array $subset, string $path = ''): ?string",
                 "unmatchedListIndex(array $document, array $expected, callable $matches): ?int"
             ]
         },
