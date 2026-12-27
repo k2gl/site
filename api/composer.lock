@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "887d20976c397913f6ba03af4c2d0fb3",
+    "content-hash": "29ad8fd338613f74e030653d471470ab",
     "packages": [
         {
             "name": "k2gl/composer-attest",
@@ -70,8 +70,7 @@
                 "issues": "https://github.com/k2gl/composer-attest/issues",
                 "source": "https://github.com/k2gl/composer-attest"
             },
-            "time": "2026-12-23T03:54:28+00:00",
-            "published-time": "2026-12-23T03:57:06+00:00"
+            "time": "2026-12-23T03:54:28+00:00"
         },
         {
             "name": "k2gl/dsse",
@@ -377,8 +376,7 @@
                 "issues": "https://github.com/k2gl/sd-jwt-vc/issues",
                 "source": "https://github.com/k2gl/sd-jwt-vc"
             },
-            "time": "2026-12-23T14:26:50+00:00",
-            "published-time": "2026-12-23T14:29:05+00:00"
+            "time": "2026-12-23T14:26:50+00:00"
         },
         {
             "name": "k2gl/signed-note",
@@ -459,8 +457,7 @@
                 "issues": "https://github.com/k2gl/signed-note/issues",
                 "source": "https://github.com/k2gl/signed-note"
             },
-            "time": "2026-09-17T16:51:38+00:00",
-            "published-time": "2026-09-17T16:55:59+00:00"
+            "time": "2026-09-17T16:51:38+00:00"
         },
         {
             "name": "k2gl/sigstore-verify",
@@ -536,8 +533,7 @@
                 "issues": "https://github.com/k2gl/sigstore-verify/issues",
                 "source": "https://github.com/k2gl/sigstore-verify"
             },
-            "time": "2026-12-23T03:44:53+00:00",
-            "published-time": "2026-12-23T03:47:10+00:00"
+            "time": "2026-12-23T03:44:53+00:00"
         },
         {
             "name": "k2gl/slsa-provenance",
@@ -768,8 +764,7 @@
                 "issues": "https://github.com/k2gl/token-status-list/issues",
                 "source": "https://github.com/k2gl/token-status-list"
             },
-            "time": "2026-12-23T14:19:53+00:00",
-            "published-time": "2026-12-23T14:22:31+00:00"
+            "time": "2026-12-23T14:19:53+00:00"
         },
         {
             "name": "k2gl/tuf",
@@ -830,8 +825,7 @@
                 "issues": "https://github.com/k2gl/tuf/issues",
                 "source": "https://github.com/k2gl/tuf"
             },
-            "time": "2026-12-16T15:06:01+00:00",
-            "published-time": "2026-12-17T02:36:28+00:00"
+            "time": "2026-12-16T15:06:01+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -900,8 +894,7 @@
                 "issues": "https://github.com/paragonie/constant_time_encoding/issues",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2026-11-18T13:55:22+00:00",
-            "published-time": "2026-11-18T13:55:46+00:00"
+            "time": "2026-11-18T13:55:22+00:00"
         },
         {
             "name": "phpseclib/phpseclib",
@@ -1018,8 +1011,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-21T05:14:19+00:00",
-            "published-time": "2026-12-21T05:21:03+00:00"
+            "time": "2026-12-21T05:14:19+00:00"
         },
         {
             "name": "psr/http-client",
@@ -1071,8 +1063,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00",
-            "published-time": "2023-09-23T14:18:12+00:00"
+            "time": "2023-09-23T14:17:50+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -1127,8 +1118,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00",
-            "published-time": "2024-05-10T07:32:19+00:00"
+            "time": "2024-04-15T12:06:14+00:00"
         },
         {
             "name": "psr/http-message",
@@ -1181,8 +1171,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00",
-            "published-time": "2023-04-04T09:55:35+00:00"
+            "time": "2023-04-04T09:54:51+00:00"
         },
         {
             "name": "psr/simple-cache",
@@ -1233,8 +1222,7 @@
             "support": {
                 "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
             },
-            "time": "2021-10-29T13:26:27+00:00",
-            "published-time": "2021-10-29T13:27:19+00:00"
+            "time": "2021-10-29T13:26:27+00:00"
         },
         {
             "name": "symfony/polyfill-php82",
@@ -1314,8 +1302,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:32+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         }
     ],
     "packages-dev": [
@@ -1378,8 +1365,7 @@
                 "issues": "https://github.com/k2gl/phpunit-fluent-assertions/issues",
                 "source": "https://github.com/k2gl/phpunit-fluent-assertions"
             },
-            "time": "2026-12-27T16:33:44+00:00",
-            "published-time": "2026-12-27T16:35:06+00:00"
+            "time": "2026-12-27T16:33:44+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -1514,8 +1500,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T08:19:16+00:00",
-            "published-time": "2026-11-26T08:20:50+00:00"
+            "time": "2026-11-26T08:19:16+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -2152,8 +2137,7 @@
             "support": {
                 "source": "https://github.com/php-fig/cache/tree/3.0.0"
             },
-            "time": "2021-02-03T23:26:27+00:00",
-            "published-time": "2021-02-03T23:27:34+00:00"
+            "time": "2021-02-03T23:26:27+00:00"
         },
         {
             "name": "psr/container",
@@ -2206,8 +2190,7 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
-            "time": "2021-11-05T16:47:00+00:00",
-            "published-time": "2021-11-05T16:53:27+00:00"
+            "time": "2021-11-05T16:47:00+00:00"
         },
         {
             "name": "psr/log",
@@ -2257,8 +2240,7 @@
             "support": {
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
-            "time": "2024-09-11T13:17:53+00:00",
-            "published-time": "2024-09-11T13:21:14+00:00"
+            "time": "2024-09-11T13:17:53+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -3481,33 +3463,33 @@
         },
         {
             "name": "symfony/cache",
-            "version": "v7.4.27",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/cache.git",
-                "reference": "3c9eab0b094f9eb899272342fc7cef9be2593427"
+                "reference": "b3c064744fc37fd6f72f362efaec96005f944cf1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/cache/zipball/3c9eab0b094f9eb899272342fc7cef9be2593427",
-                "reference": "3c9eab0b094f9eb899272342fc7cef9be2593427",
+                "url": "https://api.github.com/repos/symfony/cache/zipball/b3c064744fc37fd6f72f362efaec96005f944cf1",
+                "reference": "b3c064744fc37fd6f72f362efaec96005f944cf1",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
+                "php": ">=8.4.1",
                 "psr/cache": "^2.0|^3.0",
                 "psr/log": "^1.1|^2|^3",
-                "symfony/cache-contracts": "^3.6",
-                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/cache-contracts": "^3.8.1",
                 "symfony/service-contracts": "^2.5|^3",
-                "symfony/var-exporter": "^6.4|^7.0|^8.0"
+                "symfony/var-exporter": "^8.1.1"
             },
             "conflict": {
-                "doctrine/dbal": "<3.6",
+                "ext-redis": "<6.1",
                 "ext-relay": "<0.12.1",
-                "symfony/dependency-injection": "<6.4",
-                "symfony/http-kernel": "<6.4",
-                "symfony/var-dumper": "<6.4"
+                "symfony/config": "<8.2",
+                "symfony/console": "<8.2",
+                "symfony/dependency-injection": "<8.2",
+                "symfony/framework-bundle": "<8.2"
             },
             "provide": {
                 "psr/cache-implementation": "2.0|3.0",
@@ -3515,17 +3497,19 @@
                 "symfony/cache-implementation": "1.1|2.0|3.0"
             },
             "require-dev": {
-                "cache/integration-tests": "^1.0.3",
-                "doctrine/dbal": "^3.6|^4",
+                "cache/integration-tests": "^1.0.5",
+                "doctrine/dbal": "^4.3",
                 "predis/predis": "^1.1|^2.0",
+                "psr/clock": "^1.0",
                 "psr/simple-cache": "^1.0|^2.0|^3.0",
-                "symfony/clock": "^6.4|^7.0|^8.0",
-                "symfony/config": "^6.4|^7.0|^8.0",
-                "symfony/dependency-injection": "^6.4|^7.0|^8.0",
-                "symfony/filesystem": "^6.4|^7.0|^8.0",
-                "symfony/http-kernel": "^6.4|^7.0|^8.0",
-                "symfony/messenger": "^6.4|^7.0|^8.0",
-                "symfony/var-dumper": "^6.4|^7.0|^8.0"
+                "symfony/clock": "^7.4|^8.0",
+                "symfony/config": "^8.2",
+                "symfony/console": "^8.2",
+                "symfony/dependency-injection": "^8.2",
+                "symfony/filesystem": "^7.4|^8.0",
+                "symfony/http-kernel": "^7.4|^8.0",
+                "symfony/messenger": "^7.4|^8.0",
+                "symfony/var-dumper": "^7.4|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -3560,7 +3544,7 @@
                 "psr6"
             ],
             "support": {
-                "source": "https://github.com/symfony/cache/tree/v7.4.27"
+                "source": "https://github.com/symfony/cache/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -3580,8 +3564,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-16T07:05:10+00:00",
-            "published-time": "2026-12-16T08:29:38+00:00"
+            "time": "2026-12-16T07:35:04+00:00"
         },
         {
             "name": "symfony/cache-contracts",
@@ -3661,8 +3644,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-26T07:05:14+00:00",
-            "published-time": "2026-11-04T11:25:38+00:00"
+            "time": "2026-09-26T07:05:14+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -3733,8 +3715,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/polyfill-deepclone",
@@ -3821,8 +3802,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T08:29:24+00:00",
-            "published-time": "2026-12-05T15:40:29+00:00"
+            "time": "2026-12-05T08:29:24+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -3909,8 +3889,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00",
-            "published-time": "2026-11-04T11:25:33+00:00"
+            "time": "2026-10-20T17:38:25+00:00"
         },
         {
             "name": "symfony/var-exporter",
@@ -3993,8 +3972,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-14T16:36:20+00:00",
-            "published-time": "2026-12-16T08:38:00+00:00"
+            "time": "2026-12-14T16:36:20+00:00"
         }
     ],
     "aliases": [],
@@ -4012,5 +3990,5 @@
     "platform-overrides": {
         "php": "8.4.1"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
