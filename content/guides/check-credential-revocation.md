@@ -11,6 +11,9 @@ an index into it, and a relying party fetches the list once and reads a couple
 of bits. [`k2gl/token-status-list`](/packages/token-status-list) implements both
 ends.
 
+Try the [Token Status List inspector](/tools/token-status-list) with a signed
+sample. Check indices 0, 1 and 2 to compare valid, revoked and suspended entries.
+
 ## Install
 
 ```bash

@@ -344,6 +344,7 @@ export const ENRICHMENT: Record<string, Enrichment> = {
     ],
     related: {
       guide: 'check-credential-revocation',
+      tool: 'token-status-list',
       compare: ['credential-revocation-php'],
     },
   },

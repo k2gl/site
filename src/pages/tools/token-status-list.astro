@@ -1,0 +1,203 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolSwitcher from '../../components/ToolSwitcher.astro';
+import example from '../../fixtures/status-list.json';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Token Status List inspector',
+  url: new URL('/tools/token-status-list', Astro.site).href,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0' },
+};
+---
+
+<Base
+  title="Token Status List inspector — check a JWT status by index"
+  description="Read a status list entry by index. Verify the Status List JWT signature, time claims and subject using your public key and expected URI."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <article>
+    <ToolSwitcher current="token-status-list" />
+    <h1>Token Status List inspector</h1>
+    <p>Paste a signed status list and select the zero-based index from a credential’s status reference.
+      Use the public list token here. Keep the credential and private keys on your device.</p>
+    <ToolPrivacy />
+
+    <form id="list-form" autocomplete="off">
+      <label>
+        Status List Token (compact JWT)
+        <textarea name="token" rows="5" required maxlength="524288" spellcheck="false"
+          placeholder="eyJ0eXAiOiJzdGF0dXNsaXN0K2p3dC…"></textarea>
+      </label>
+      <label>
+        Status index
+        <input type="number" name="index" value="0" min="0" max="2097151" step="1" required />
+      </label>
+      <fieldset>
+        <legend>Verify with a trusted key and URI</legend>
+        <p>Leave both fields empty for an unverified preview. The server uses the supplied public key locally and never fetches URLs from the token.</p>
+        <label>
+          Expected list URI
+          <input name="expectedUri" type="text" maxlength="2048" spellcheck="false" placeholder="https://issuer.example/status/1" />
+        </label>
+        <label>
+          Status issuer public key (PEM or JWK)
+          <textarea name="publicKey" rows="3" maxlength="16384" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+        </label>
+      </fieldset>
+      <div class="actions">
+        <button type="submit">Inspect status</button>
+        <button type="button" id="sample">Load signed example</button>
+      </div>
+    </form>
+
+    <section id="answer" aria-live="polite" aria-atomic="true" hidden>
+      <h2 id="verdict"></h2>
+      <p id="entry"></p>
+      <dl id="metadata"></dl>
+    </section>
+
+    <section class="explain">
+      <h2>Reading the result</h2>
+      <p>The signed example contains a valid entry at index 0, a revoked entry at 1 and a suspended entry at 2.
+        The numeric status is authoritative for application-specific values.</p>
+      <p>Verification checks the signature against the supplied key, the list URI against the signed subject,
+        and the token’s issue and expiration times. A verified list can contain a revoked credential.
+        Check your issuer’s trust and freshness policy separately. A cache TTL starts at retrieval time.</p>
+      <p>The API accepts up to 512 KiB of compact JWT and expands up to 256 KiB of list data.
+        It returns one entry. Use the <a href="/packages/token-status-list">PHP package</a>
+        for larger lists and the <a href="/guides/offline-credential-verification">offline verification guide</a>
+        for credential checks.</p>
+    </section>
+  </article>
+
+  <style>
+    form, label, fieldset { display: grid; gap: 0.65rem; min-width: 0; }
+    form { margin: 1.5rem 0; gap: 1rem; }
+    fieldset { margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; }
+    label, legend { font-weight: 600; font-size: 0.92rem; }
+    fieldset p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    textarea, input {
+      width: 100%; min-width: 0; padding: 0.6rem; box-sizing: border-box;
+      border: 1px solid var(--border); border-radius: 8px; resize: vertical;
+      background: var(--code-bg); color: var(--fg); font: 0.85rem ui-monospace, monospace;
+    }
+    input[type='number'] { max-width: 12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    button { padding: 0.55em 1em; background: var(--accent); color: white; cursor: pointer; border: 0; border-radius: 8px; font-size: 1rem; }
+    #sample { background: var(--code-bg); color: var(--fg); border: 1px solid var(--border); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #answer { padding: 1rem; background: var(--code-bg); border-radius: 8px; overflow-wrap: anywhere; }
+    #verdict { margin: 0; font-size: 1.15rem; }
+    #entry { font-size: 1.15rem; font-weight: 600; }
+    #metadata { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; }
+    #metadata dt { color: var(--muted); }
+    #metadata dd { margin: 0; }
+    .explain { margin-top: 2rem; border-top: 1px solid var(--border); }
+  </style>
+
+  <script define:vars={{ example }}>
+    (() => {
+      const form = document.getElementById('list-form');
+      const answer = document.getElementById('answer');
+      const verdict = document.getElementById('verdict');
+      const entry = document.getElementById('entry');
+      const metadata = document.getElementById('metadata');
+      const submit = form.querySelector('button[type=submit]');
+      let active;
+
+      function resetResult() {
+        active?.abort();
+        answer.hidden = true;
+        metadata.replaceChildren();
+        entry.textContent = '';
+        submit.disabled = false;
+      }
+
+      function show(title, detail) {
+        verdict.textContent = title;
+        entry.textContent = detail;
+        answer.hidden = false;
+      }
+
+      form.addEventListener('input', resetResult);
+      document.getElementById('sample').addEventListener('click', () => {
+        resetResult();
+        for (const [name, value] of Object.entries(example)) {
+          form.elements.namedItem(name).value = value;
+        }
+        form.requestSubmit();
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        resetResult();
+        const body = Object.fromEntries(new FormData(form));
+        body.index = Number(body.index);
+        body.publicKey = body.publicKey.trim();
+        body.expectedUri = body.expectedUri.trim();
+        if (Boolean(body.publicKey) !== Boolean(body.expectedUri)) {
+          show('Incomplete verification settings', 'Enter a public key and an expected URI together.');
+          return;
+        }
+        let privateKey = body.publicKey.includes('PRIVATE KEY');
+        if (body.publicKey.startsWith('{')) {
+          try {
+            const jwk = JSON.parse(body.publicKey);
+            privateKey ||= ['d', 'k', 'p', 'q', 'dp', 'dq', 'qi', 'oth'].some((member) => Object.hasOwn(jwk, member));
+          } catch {
+            show('Invalid public key', 'Check the JSON syntax of your JWK.');
+            return;
+          }
+        }
+        if (privateKey) {
+          show('Public key required', 'Remove private or symmetric key material before submitting.');
+          return;
+        }
+        const request = new AbortController();
+        active = request;
+        submit.disabled = true;
+        show('Reading list…', '');
+        try {
+          const response = await fetch('/api/v1/token-status-list/inspect', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body),
+            signal: request.signal,
+          });
+          const data = await response.json();
+          if (request.signal.aborted) return;
+          if (!data.ok) {
+            show('Inspection failed', data.error.message);
+            return;
+          }
+
+          const r = data.result;
+          show(r.verified ? 'Verified list' : 'Unverified preview', 'Index ' + r.index + ' · ' + r.name + ' (' + r.value + ')');
+          for (const [label, value] of [
+            ['List URI', r.sub], ['Entries', r.entries], ['Bits per entry', r.bits],
+            ['Type', r.typ], ['Algorithm', r.alg], ['Key ID', r.kid],
+            ['Issued (iat)', r.iat], ['Expires (exp)', r.exp], ['TTL (seconds)', r.ttl],
+            ['Aggregation URI', r.aggregationUri],
+          ]) {
+            const term = document.createElement('dt');
+            const description = document.createElement('dd');
+            term.textContent = label;
+            description.textContent = value ?? '—';
+            metadata.append(term, description);
+          }
+        } catch {
+          if (!request.signal.aborted) show('Inspection failed', 'The tools API is unavailable. Try again shortly.');
+        } finally {
+          if (active === request) submit.disabled = false;
+        }
+      });
+    })();
+  </script>
+</Base>

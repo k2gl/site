@@ -154,7 +154,7 @@ const ogImageURL = new URL(ogImage, Astro.site).href;
         flex-wrap: wrap;
       }
       .brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; }
-      .site-header nav { display: flex; gap: 1.25rem; }
+      .site-header nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; align-items: center; }
       .site-header nav a { text-decoration: none; color: var(--muted); }
       .site-header nav a:hover { color: var(--accent); }
       .site-main { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.5rem; }
