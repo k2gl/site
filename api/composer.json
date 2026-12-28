@@ -27,7 +27,7 @@
         "k2gl/phpunit-fluent-assertions": "^13.1",
         "nyholm/psr7": "^1.8",
         "phpunit/phpunit": "^13.0",
-        "symfony/cache": "^7.4"
+        "symfony/cache": "^8.2"
     },
     "autoload": {
         "psr-4": {
