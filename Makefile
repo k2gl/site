@@ -13,6 +13,7 @@ verify-site: lint
 	bash scripts/test-package-slugs.sh
 	bash scripts/test-deploy-vps.sh
 	pnpm build
+	pnpm exec tsc --noEmit
 	bash scripts/check-dist.sh
 
 verify-api:
