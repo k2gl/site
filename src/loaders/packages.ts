@@ -2,6 +2,7 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { ENRICHMENT, FALLBACK, familyOf } from '../data/enrichment';
+import { fetchPackageSource } from './package-source.mjs';
 import { rewriteRepositoryLinks } from './readme-links.mjs';
 
 /**
@@ -98,10 +99,5 @@ async function readSource(slug: string, file: string): Promise<string> {
     }
   }
 
-  const url = `https://raw.githubusercontent.com/k2gl/${slug}/main/${file}`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Could not read ${file} for ${slug}: local miss and ${url} -> ${res.status}`);
-  }
-  return await res.text();
+  return fetchPackageSource(slug, file);
 }
