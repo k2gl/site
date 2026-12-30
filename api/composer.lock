@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "29ad8fd338613f74e030653d471470ab",
+    "content-hash": "6093f11b4ac95ae107c1e47928b5f507",
     "packages": [
         {
             "name": "k2gl/composer-attest",
@@ -461,16 +461,16 @@
         },
         {
             "name": "k2gl/sigstore-verify",
-            "version": "1.7.0",
+            "version": "1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/sigstore-verify.git",
-                "reference": "069c0cf29dacbcea1e5fef8626876d67193d99c0"
+                "reference": "88d6e738af825059aae5238de7f0e0f419aa8610"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/069c0cf29dacbcea1e5fef8626876d67193d99c0",
-                "reference": "069c0cf29dacbcea1e5fef8626876d67193d99c0",
+                "url": "https://api.github.com/repos/k2gl/sigstore-verify/zipball/88d6e738af825059aae5238de7f0e0f419aa8610",
+                "reference": "88d6e738af825059aae5238de7f0e0f419aa8610",
                 "shasum": ""
             },
             "require": {
@@ -478,7 +478,7 @@
                 "ext-openssl": "*",
                 "k2gl/in-toto-attestation": "^1.0",
                 "k2gl/signed-note": "^1.1",
-                "k2gl/tuf": "^1.0",
+                "k2gl/tuf": "^1.3",
                 "php": ">=8.1",
                 "phpseclib/phpseclib": "^3.0.60 || ^4.0.5"
             },
@@ -533,7 +533,7 @@
                 "issues": "https://github.com/k2gl/sigstore-verify/issues",
                 "source": "https://github.com/k2gl/sigstore-verify"
             },
-            "time": "2026-12-23T03:44:53+00:00"
+            "time": "2026-12-30T03:05:25+00:00"
         },
         {
             "name": "k2gl/slsa-provenance",
@@ -768,16 +768,16 @@
         },
         {
             "name": "k2gl/tuf",
-            "version": "1.2.2",
+            "version": "1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/k2gl/tuf.git",
-                "reference": "4f3ce635374feab0e7e356a230da0f6cc15c17f2"
+                "reference": "0c4da8040167acfd14ddf198a01df8cfa255cf87"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/k2gl/tuf/zipball/4f3ce635374feab0e7e356a230da0f6cc15c17f2",
-                "reference": "4f3ce635374feab0e7e356a230da0f6cc15c17f2",
+                "url": "https://api.github.com/repos/k2gl/tuf/zipball/0c4da8040167acfd14ddf198a01df8cfa255cf87",
+                "reference": "0c4da8040167acfd14ddf198a01df8cfa255cf87",
                 "shasum": ""
             },
             "require": {
@@ -825,7 +825,7 @@
                 "issues": "https://github.com/k2gl/tuf/issues",
                 "source": "https://github.com/k2gl/tuf"
             },
-            "time": "2026-12-16T15:06:01+00:00"
+            "time": "2026-12-30T02:49:51+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",

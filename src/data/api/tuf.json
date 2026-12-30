@@ -160,6 +160,9 @@
             "kind": "class",
             "methods": [
                 "__construct(string $rootBytes, ?DateTimeImmutable $referenceTime = null)",
+                "fromTrustedState(string $trustedState, ?DateTimeImmutable $referenceTime = null): self",
+                "trustedStateBytes(): string",
+                "nextRefresh(?DateTimeImmutable $referenceTime = null): self",
                 "root(): Root",
                 "rootBytes(): string",
                 "timestamp(): ?Timestamp",
@@ -177,8 +180,10 @@
             "kind": "class",
             "methods": [
                 "__construct( private readonly string $trustedRoot, string $metadataBaseUrl, string $targetBaseUrl, private readonly Fetcher $fetcher, private readonly ?DateTimeImmutable $referenceTime = null, )",
+                "fromTrustedState( string $trustedState, string $metadataBaseUrl, string $targetBaseUrl, Fetcher $fetcher, ?DateTimeImmutable $referenceTime = null, ): self",
                 "refresh(): void",
                 "getTrustedRootBytes(): string",
+                "getTrustedStateBytes(): string",
                 "getTargetInfo(string $targetPath): ?TargetFile",
                 "downloadTarget(TargetFile $info): string"
             ]
