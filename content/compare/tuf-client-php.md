@@ -21,7 +21,29 @@ Sigstore's trusted root. Reach for `k2gl/tuf` on its own when you:
 ## Install
 
 ```bash
-composer require k2gl/tuf
+composer require 'k2gl/tuf:^1.3'
 ```
 
-See the [supply-chain overview](/supply-chain).
+## Keep version history across restarts
+
+After the first successful refresh, save `$updater->getTrustedStateBytes()` in
+protected storage for that repository. The saved state includes the root,
+timestamp and snapshot. A client that starts from `root.json` alone has no record
+of the versions it accepted on a previous run.
+
+On the next run, restore the client before resolving a target.
+
+```php
+use K2gl\Tuf\Updater;
+
+$updater = Updater::fromTrustedState($savedState, $metadataUrl, $targetsUrl, $fetcher);
+$updater->refresh();
+$stateToSave = $updater->getTrustedStateBytes();
+```
+
+Replace the saved state atomically after a successful refresh. Keep the last
+good file if the refresh fails. If the file is missing or damaged after setup,
+recover it from protected storage before resuming updates.
+
+See the [migration guide](https://github.com/k2gl/tuf/blob/1.3.0/README.md#preserving-rollback-protection-across-restarts)
+and the [supply-chain overview](/supply-chain).

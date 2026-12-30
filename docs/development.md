@@ -33,6 +33,16 @@ A no-change generation skips publication.
 
 ## Production deployment
 
+The API stores Sigstore's verified trust root and TUF history together under
+`/tmp/k2gl-api/sigstore/` on the persistent `api_cache` volume. Preserve this
+directory during deployments and cache maintenance. Each refresh takes an
+exclusive lock and replaces the state atomically. The bundled snapshot is a
+first-use fallback for a download failure. Once the first update succeeds, an
+unreadable state or failed refresh returns HTTP 503. Check the API logs and
+repository connectivity, then retry with the last trusted state. Recover a
+damaged file from protected storage. An explicit `TRUSTED_ROOT_PATH` pin takes
+precedence over the online repository.
+
 CI builds the static site, the tools API and the GoAccess images on pull
 requests. Main-branch changes publish attested images to GHCR and trigger the
 deployment job. Deployment pulls the new images using the existing compose
